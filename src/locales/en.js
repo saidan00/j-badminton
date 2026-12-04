@@ -1,6 +1,7 @@
 export default {
   club: 'Jay Badminton Club',
   lang: { label: 'Language' },
+  theme: { label: 'Theme', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {
     label: 'Pages',
     split: 'Badminton cost split',

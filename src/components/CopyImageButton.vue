@@ -79,7 +79,7 @@ async function copy() {
 }
 
 .copy-img:focus-visible {
-  outline: 3px solid var(--lime-deep);
+  outline: 3px solid var(--accent-deep);
   outline-offset: 2px;
 }
 
@@ -94,15 +94,15 @@ async function copy() {
 }
 
 .copy-img.is-done {
-  border-color: var(--court);
-  background: var(--court);
+  border-color: var(--bg);
+  background: var(--bg);
   color: var(--white);
 }
 
 .copy-img.is-dark.is-done {
-  border-color: var(--lime);
-  background: var(--lime);
-  color: var(--lime-ink);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .copy-img.is-failed {

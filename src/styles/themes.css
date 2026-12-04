@@ -1,0 +1,50 @@
+/* Mỗi theme là một khối :root[data-theme="…"] khai báo đủ các token dưới đây.
+   Thêm theme mới: chép một khối, đổi màu, thêm id vào THEMES (src/composables/useTheme.js)
+   và tên hiển thị ở theme.options trong src/locales/*.js.
+   Hex viết đủ 6 chữ số vì ảnh canvas đọc token qua hàm rgba(). */
+
+/* The Bad Squad: bộ màu CLB (đỏ #f93822, đen #14110f, kem #f4ede1, vàng #c9a24b). Theme mặc định. */
+:root,
+:root[data-theme="club"] {
+  /* Nền trang, ánh sáng phía trên và phía dưới */
+  --bg: #14110f;
+  --bg-glow: #3a1a12;
+  --bg-deep: #0a0807;
+  /* Màu nhấn trên nền tối (tiêu đề, logo quả cầu, nút chính), bản đậm (viền focus, công tắc) và chữ đặt trên nó */
+  --accent: #f93822;
+  --accent-deep: #c8270f;
+  --on-accent: #14110f;
+  /* Nhấn phụ: tên CLB, nhãn nhà vô địch */
+  --accent-2: #c9a24b;
+  /* Thẻ nội dung; paper-accent là màu nhấn đặt trên nền thẻ, đậm hơn để chữ đủ tương phản */
+  --paper: #f4ede1;
+  --paper-2: #ebe2d2;
+  --paper-accent: #c8270f;
+  --ink: #14110f;
+  --muted: #6f665e;
+  --rule: #e0d6c4;
+  /* Bảng tỉ số tối và chữ sáng trên nền tối */
+  --board: #1c1815;
+  --board-2: #2e2620;
+  --on-dark: #f4ede1;
+}
+
+/* Lime Smash: bộ màu ban đầu (sân xanh, nhấn màu chanh) */
+:root[data-theme="court"] {
+  --bg: #0b4f35;
+  --bg-glow: #13804f;
+  --bg-deep: #052e1e;
+  --accent: #d8ff3c;
+  --accent-deep: #a9d400;
+  --on-accent: #182300;
+  --accent-2: #d8ff3c;
+  --paper: #fbfcf8;
+  --paper-2: #eff3ea;
+  --paper-accent: #13804f;
+  --ink: #0c1d15;
+  --muted: #5d6c64;
+  --rule: #dde4d8;
+  --board: #03130b;
+  --board-2: #0b2a1c;
+  --on-dark: #e6f4ec;
+}

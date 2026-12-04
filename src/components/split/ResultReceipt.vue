@@ -161,6 +161,6 @@ const groups = computed(() => payGroups(props.result));
 }
 
 .how dd.all {
-  color: var(--court-hi);
+  color: var(--paper-accent);
 }
 </style>

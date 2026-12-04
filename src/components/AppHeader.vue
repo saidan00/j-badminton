@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router';
 import { LOGO_URL } from '@/config.js';
 import ShuttleIcon from './icons/ShuttleIcon.vue';
 import LanguageSwitch from './LanguageSwitch.vue';
+import ThemeSelect from './ThemeSelect.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -15,6 +16,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
 
 <template>
   <div class="topbar">
+    <ThemeSelect />
     <LanguageSwitch />
   </div>
   <header class="hero">
@@ -38,6 +40,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
 .topbar {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   margin: -14px 0 10px;
 }
 
@@ -54,11 +57,11 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--accent);
   color: var(--ink);
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 7px color-mix(in srgb, var(--lime) 16%, transparent), 0 14px 30px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 16%, transparent), 0 14px 30px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
 }
 
 .logo svg {
@@ -91,7 +94,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   font: 600 12px/1 var(--body);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: var(--accent-2);
 }
 
 h1 {
@@ -102,7 +105,7 @@ h1 {
 }
 
 h1 span {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .chips {

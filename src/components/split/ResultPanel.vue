@@ -50,7 +50,7 @@ defineProps({
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--court);
+  background: var(--bg);
 }
 
 .result-body::before {

@@ -116,8 +116,8 @@ const log = computed(() => [...props.stat.log].sort((x, y) => y.t.date.localeCom
 }
 
 .is-win .wl {
-  border-color: var(--court-hi);
-  background: var(--court-hi);
+  border-color: var(--paper-accent);
+  background: var(--paper-accent);
   color: var(--white);
 }
 

@@ -60,8 +60,8 @@ function onInput(e) {
 }
 
 .money:focus-within {
-  border-color: var(--lime-deep);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-deep) 22%, transparent);
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-deep) 22%, transparent);
 }
 
 input {

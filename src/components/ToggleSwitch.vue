@@ -58,7 +58,7 @@ defineProps({ label: { type: String, required: true } });
 }
 
 .switch input:checked~.track {
-  background: var(--court-hi);
+  background: var(--paper-accent);
 }
 
 .switch input:checked~.track::after {
@@ -66,7 +66,7 @@ defineProps({ label: { type: String, required: true } });
 }
 
 .switch input:focus-visible~.track {
-  outline: 3px solid var(--lime-deep);
+  outline: 3px solid var(--accent-deep);
   outline-offset: 2px;
 }
 </style>

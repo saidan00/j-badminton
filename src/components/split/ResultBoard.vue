@@ -57,8 +57,8 @@ const teams = computed(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 10px var(--lime);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
   animation: pulse 1.6s ease-in-out infinite;
 }
 
@@ -78,7 +78,7 @@ const teams = computed(() => {
   margin-left: 6px;
   font: 700 20px/1 var(--display);
   letter-spacing: .02em;
-  color: var(--lime);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
   text-transform: none;
 }
@@ -92,7 +92,7 @@ const teams = computed(() => {
 }
 
 .team--all {
-  --c: var(--lime);
+  --c: var(--accent);
 }
 
 .team.is-empty .score {
@@ -114,6 +114,6 @@ const teams = computed(() => {
 }
 
 .idle-msg b {
-  color: var(--lime);
+  color: var(--accent);
 }
 </style>

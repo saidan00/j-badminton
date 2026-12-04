@@ -6,17 +6,7 @@
 }
 
 :root {
-  --court: #0b4f35;
-  --court-hi: #13804f;
-  --court-deep: #052e1e;
-  --lime: #d8ff3c;
-  --lime-deep: #a9d400;
-  --lime-ink: #182300;
-  --paper: #fbfcf8;
-  --paper-2: #eff3ea;
-  --ink: #0c1d15;
-  --muted: #5d6c64;
-  --rule: #dde4d8;
+  /* Màu dùng chung mọi theme. Bảng màu của từng theme nằm ở themes.css. */
   --men: #45c3ff;
   --men-ink: #0a76ad;
   --women: #ff7d6e;
@@ -27,13 +17,10 @@
   --team-b: var(--women);
   --team-b-ink: var(--women-ink);
   --female: #ec4899;
-  --board: #03130b;
-  --board-2: #0b2a1c;
   /* Chữ, viền, lớp phủ trên nền tối pha từ --white; bóng đổ pha từ --shadow (color-mix … transparent).
      Viết đủ 6 chữ số để hàm rgba() của ảnh canvas đọc được. */
   --white: #ffffff;
   --shadow: #000000;
-  --on-dark: #e6f4ec;
   --danger: #b3261e;
   --danger-bg: #fff0ec;
   /* Khung logo CLB (header và ảnh copy) */
@@ -54,9 +41,9 @@ body {
   font-family: var(--body);
   color: var(--ink);
   background:
-    radial-gradient(120% 70% at 50% -10%, var(--court-hi) 0%, transparent 60%),
-    radial-gradient(90% 60% at 50% 115%, var(--court-deep) 0%, transparent 70%),
-    var(--court);
+    radial-gradient(120% 70% at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+    radial-gradient(90% 60% at 50% 115%, var(--bg-deep) 0%, transparent 70%),
+    var(--bg);
   overflow-x: hidden;
 }
 
@@ -127,7 +114,7 @@ button {
 
 .sec-title h2 em {
   font-style: italic;
-  color: var(--court-hi);
+  color: var(--paper-accent);
   margin-right: 6px;
 }
 

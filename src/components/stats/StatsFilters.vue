@@ -72,13 +72,13 @@ button:hover {
 }
 
 button[aria-pressed="true"] {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--lime-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 button:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 </style>

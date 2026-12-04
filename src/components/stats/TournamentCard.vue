@@ -165,13 +165,13 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .tourney>summary:focus-visible {
-  outline: 3px solid var(--lime);
+  outline: 3px solid var(--accent);
   outline-offset: -3px;
   border-radius: var(--radius);
 }
 
 .board-top b {
-  color: var(--lime);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -214,8 +214,8 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   margin-top: 8px;
   padding: 4px 8px;
   border-radius: 6px;
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font: 800 13px/1 var(--display);
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -235,7 +235,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   font: 800 14px/1 var(--display);
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: var(--accent-2);
 }
 
 .champ-names {
@@ -243,7 +243,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--white);
-  text-shadow: 0 0 26px color-mix(in srgb, var(--lime) 35%, transparent);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--accent-2) 35%, transparent);
   text-wrap: balance;
 }
 
@@ -310,7 +310,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .standings li.is-through {
-  background: color-mix(in srgb, var(--lime) 30%, var(--white));
+  background: color-mix(in srgb, var(--accent) 30%, var(--white));
 }
 
 .st-rank {
@@ -340,8 +340,8 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .form-dot.win {
-  border-color: var(--court-hi);
-  background: var(--court-hi);
+  border-color: var(--paper-accent);
+  background: var(--paper-accent);
   color: var(--white);
 }
 
@@ -382,7 +382,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .form-dot.win .tip-result {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .tip-score {

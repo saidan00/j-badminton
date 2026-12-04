@@ -11,12 +11,12 @@ import { howRows, payGroups, ROUND_STEP, shuttleNote, surplusNote, WOMEN_RATIO }
 const TEAM_COLORS = {
   men: ['men', 'men-ink', 'men'],
   women: ['women', 'women-ink', 'women'],
-  all: ['lime', 'court-hi', 'court-hi'],
+  all: ['accent', 'paper-accent', 'paper-accent'],
 };
 
 function drawCard(r, qr, logo, fullFormula) {
   const display = token('display'), body = token('body');
-  const ink = token('ink'), lime = token('lime'), muted = token('muted'), paper = token('paper');
+  const ink = token('ink'), accentColor = token('accent'), muted = token('muted'), paper = token('paper');
 
   const teams = payGroups(r).filter((g) => g.count).map((g) => {
     const [color, tone, dot] = TEAM_COLORS[g.kind].map(token);
@@ -48,12 +48,12 @@ function drawCard(r, qr, logo, fullFormula) {
   drawBoard(card, y, BOARD_H);
 
   ctx.save();
-  ctx.shadowColor = lime;
+  ctx.shadowColor = accentColor;
   ctx.shadowBlur = 14;
-  circle(P + 44, y + 52, 7, lime);
+  circle(P + 44, y + 52, 7, accentColor);
   ctx.restore();
   text(upper(t('split.result')), P + 64, y + 60, `700 22px ${body}`, rgba(token('white'), .7), { spacing: 4 });
-  const totalW = text(vnd(r.total), P + BW - 40, y + 63, `700 38px ${display}`, lime, { align: 'right' });
+  const totalW = text(vnd(r.total), P + BW - 40, y + 63, `700 38px ${display}`, accentColor, { align: 'right' });
   text(upper(t('split.total')), P + BW - 40 - totalW - 14, y + 60, `700 22px ${body}`, rgba(token('white'), .7),
     { align: 'right', spacing: 4 });
   ctx.fillStyle = rgba(token('white'), .09);

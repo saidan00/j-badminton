@@ -47,7 +47,7 @@ nav {
 }
 
 a {
-  color: var(--lime);
+  color: var(--accent);
   font-weight: 600;
   text-decoration: none;
 }

@@ -145,8 +145,8 @@ async function saveImage() {
 }
 
 .btn--primary:hover {
-  background: var(--court);
-  border-color: var(--court);
+  background: var(--bg);
+  border-color: var(--bg);
 }
 
 .btn--icon {
@@ -155,8 +155,8 @@ async function saveImage() {
 }
 
 .btn.is-done {
-  background: var(--court);
-  border-color: var(--court);
+  background: var(--bg);
+  border-color: var(--bg);
   color: var(--white);
 }
 

@@ -12,6 +12,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+  <script>
+    // Đặt theme đã lưu trước khi vẽ trang để không bị nháy màu theme mặc định (khóa trùng THEME_KEY ở useTheme.js).
+    try {
+      var theme = localStorage.getItem('badminton-split:theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (e) { }
+  </script>
 </head>
 
 <body>

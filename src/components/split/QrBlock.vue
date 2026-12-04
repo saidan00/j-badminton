@@ -96,7 +96,7 @@ async function onFile(e) {
 }
 
 .qr-frame:focus-visible {
-  outline: 3px solid var(--lime-deep);
+  outline: 3px solid var(--accent-deep);
   outline-offset: 4px;
 }
 
@@ -158,7 +158,7 @@ async function onFile(e) {
 }
 
 .qr-amounts .all {
-  --c: var(--court-hi);
+  --c: var(--paper-accent);
 }
 
 .qr-amounts b {

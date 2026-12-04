@@ -46,8 +46,8 @@ button {
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font: 700 13px/1 var(--body);
   cursor: pointer;
 }

@@ -184,13 +184,13 @@ defineExpose({ smash });
   margin: 20px 20px 24px;
   border: 0;
   border-radius: 16px;
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font: italic 800 27px/1 var(--display);
   letter-spacing: .05em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 6px 0 var(--lime-deep), 0 16px 30px -12px color-mix(in srgb, var(--shadow) 45%, transparent);
+  box-shadow: 0 6px 0 var(--accent-deep), 0 16px 30px -12px color-mix(in srgb, var(--shadow) 45%, transparent);
   transition: transform .12s, box-shadow .12s, filter .12s;
 }
 
@@ -201,7 +201,7 @@ defineExpose({ smash });
 
 .cta:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--lime-deep), 0 8px 18px -10px color-mix(in srgb, var(--shadow) 40%, transparent);
+  box-shadow: 0 2px 0 var(--accent-deep), 0 8px 18px -10px color-mix(in srgb, var(--shadow) 40%, transparent);
 }
 
 .cta:focus-visible {

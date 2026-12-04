@@ -49,11 +49,11 @@ function wrapNames(ctx, font, names, sep, maxWidth) {
 
 // Dòng ngày + chấm sáng ở đầu bảng tối.
 function drawBoardTop({ ctx, text, circle }, y, label) {
-  const lime = token('lime');
+  const accentColor = token('accent');
   ctx.save();
-  ctx.shadowColor = lime;
+  ctx.shadowColor = accentColor;
   ctx.shadowBlur = 14;
-  circle(P + 44, y + 52, 7, lime);
+  circle(P + 44, y + 52, 7, accentColor);
   ctx.restore();
   text(label, P + 64, y + 60, `700 22px ${token('body')}`, rgba(token('white'), .7), { spacing: 4 });
   ctx.fillStyle = rgba(token('white'), .09);
@@ -62,7 +62,7 @@ function drawBoardTop({ ctx, text, circle }, y, label) {
 
 function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
   const display = token('display'), body = token('body');
-  const ink = token('ink'), muted = token('muted'), lime = token('lime');
+  const ink = token('ink'), muted = token('muted'), accentColor = token('accent');
   const ROW_H = 66, LIST_TOP = 196;
   const hasLow = rows.some((row) => row.isLow);
   const PANEL_H = LIST_TOP + rows.length * ROW_H + (hasLow ? 80 : 30);
@@ -75,7 +75,7 @@ function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
 
   const y = P + HEAD_H;
   panel(P, y, BW, PANEL_H, token('paper'));
-  const nw = text('01', IX, y + 76, `italic 800 44px ${display}`, token('court-hi'));
+  const nw = text('01', IX, y + 76, `italic 800 44px ${display}`, token('paper-accent'));
   const tw = text(upper(t('stats.ranking.title')), IX + nw + 12, y + 76, `800 44px ${display}`, ink, { spacing: 2 });
   if (subtitle) {
     text(subtitle, IR, y + 72, `600 24px ${body}`, muted, { align: 'right', max: IR - (IX + nw + tw + 40) });
@@ -97,10 +97,10 @@ function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
     // Chưa đủ số trận thì vẽ mờ như trên trang.
     ctx.globalAlpha = isLow ? 0.5 : 1;
     if (rank === 1) {
-      circle(IX + 24, top + ROW_H / 2, 27, rgba(lime, .3));
-      circle(IX + 24, top + ROW_H / 2, 22, lime);
+      circle(IX + 24, top + ROW_H / 2, 27, rgba(accentColor, .3));
+      circle(IX + 24, top + ROW_H / 2, 22, accentColor);
     }
-    text(isLow ? '–' : String(rank), IX + 24, base, `800 28px ${display}`, rank === 1 ? token('lime-ink') : ink,
+    text(isLow ? '–' : String(rank), IX + 24, base, `800 28px ${display}`, rank === 1 ? token('on-accent') : ink,
       { align: 'center' });
     const name = text(nameOf(s.id), IX + 70, base - 2, `600 30px ${body}`, ink, { max: colWins - 160 - IX - 70 });
     if (isFemale(s.id)) drawFemale(ctx, IX + 70 + name + 8, top + 20, 24, token('female'));
@@ -123,7 +123,7 @@ function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
 
 function drawTournament(tournament, nameOf, logo) {
   const display = token('display'), body = token('body');
-  const ink = token('ink'), muted = token('muted'), lime = token('lime');
+  const ink = token('ink'), muted = token('muted'), accentColor = token('accent');
   const result = tournament.result;
   const groups = tournament.format === 'groups';
   const pairName = (ids) => ids.map(nameOf).join(' & ');
@@ -169,9 +169,9 @@ function drawTournament(tournament, nameOf, logo) {
   drawBoardTop(card, y, fmtDate(tournament.date));
 
   if (groups) {
-    text(upper(t('stats.history.champion')), CX, y + 158, `800 30px ${display}`, lime, { align: 'center', spacing: 8 });
+    text(upper(t('stats.history.champion')), CX, y + 158, `800 30px ${display}`, token('accent-2'), { align: 'center', spacing: 8 });
     ctx.save();
-    ctx.shadowColor = rgba(lime, .45);
+    ctx.shadowColor = rgba(token('accent-2'), .45);
     ctx.shadowBlur = 40;
     (result.champion?.map(nameOf) ?? ['—']).forEach((name, k) => {
       text(upper(name), CX, y + 246 + k * CHAMP_LINE_H, `800 86px ${display}`, token('white'),
@@ -216,10 +216,10 @@ function drawTournament(tournament, nameOf, logo) {
         ctx.font = `800 22px ${display}`;
         const label2 = upper(t('stats.history.win'));
         const tagW = ctx.measureText(label2).width + 40;
-        ctx.fillStyle = lime;
+        ctx.fillStyle = accentColor;
         roundRect(cx - tagW / 2, y + 392, tagW, 34, 8);
         ctx.fill();
-        text(label2, cx, y + 416, `800 22px ${display}`, token('lime-ink'), { align: 'center', spacing: 4 });
+        text(label2, cx, y + 416, `800 22px ${display}`, token('on-accent'), { align: 'center', spacing: 4 });
       }
     });
     ctx.save();
@@ -232,7 +232,7 @@ function drawTournament(tournament, nameOf, logo) {
     ctx.stroke();
     ctx.restore();
     if (!result.winner) {
-      text(upper(t('stats.history.draw')), P + BW - 40, y + 60, `700 22px ${body}`, lime, { align: 'right', spacing: 4 });
+      text(upper(t('stats.history.draw')), P + BW - 40, y + 60, `700 22px ${body}`, accentColor, { align: 'right', spacing: 4 });
     }
   }
 
@@ -240,7 +240,7 @@ function drawTournament(tournament, nameOf, logo) {
   y += BOARD_H + GAP;
   panel(P, y, BW, PAPER_H, token('paper'));
   const winColor = groups ? { a: ink, b: ink } : { a: token('team-a-ink'), b: token('team-b-ink') };
-  const courtHi = token('court-hi');
+  const paperAccent = token('paper-accent');
   const FORM_X = IX + 250;
 
   // Tên các người trong một bên, mỗi người một dòng, căn giữa theo chiều dọc quanh mid.
@@ -269,7 +269,7 @@ function drawTournament(tournament, nameOf, logo) {
     x += text(l, x, base + 2, font, aWon ? ink : muted);
     x += text('–', x, base + 2, font, muted);
     text(r, x, base + 2, font, aWon ? muted : ink);
-    if (note) text(upper(note), CX, base + 26, `700 15px ${body}`, token('court-hi'), { align: 'center', spacing: 1 });
+    if (note) text(upper(note), CX, base + 26, `700 15px ${body}`, token('paper-accent'), { align: 'center', spacing: 1 });
   };
 
   let cy = y + 30;
@@ -285,7 +285,7 @@ function drawTournament(tournament, nameOf, logo) {
     sec.rows.forEach((row, i) => {
       const h = standH(row);
       const mid = cy + (h - 8) / 2;
-      ctx.fillStyle = row.through ? rgba(lime, .32) : token('paper-2');
+      ctx.fillStyle = row.through ? rgba(accentColor, .32) : token('paper-2');
       roundRect(IX - 8, cy, IR - IX + 16, h - 8, 14);
       ctx.fill();
       text(String(i + 1), IX + 18, mid + 9, `700 24px ${display}`, muted, { align: 'center' });
@@ -294,7 +294,7 @@ function drawTournament(tournament, nameOf, logo) {
       row.results.forEach((r, k) => {
         const cx = FORM_X + 18 + k * 46;
         if (r.won) {
-          circle(cx, mid, 18, courtHi);
+          circle(cx, mid, 18, paperAccent);
         } else {
           ctx.save();
           ctx.strokeStyle = rgba(muted, .45);

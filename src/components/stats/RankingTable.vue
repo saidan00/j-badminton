@@ -164,9 +164,9 @@ function toggle(id) {
 }
 
 .row.is-top .rank b {
-  background: var(--lime);
-  color: var(--lime-ink);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime-deep) 25%, transparent);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-deep) 25%, transparent);
 }
 
 .who button {
@@ -183,7 +183,7 @@ function toggle(id) {
 }
 
 .who button:focus-visible {
-  outline: 2px solid var(--lime-deep);
+  outline: 2px solid var(--accent-deep);
   outline-offset: 2px;
   border-radius: 6px;
 }

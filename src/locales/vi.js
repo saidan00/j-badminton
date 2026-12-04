@@ -1,6 +1,7 @@
 export default {
   club: 'CLB Cầu Lông Huy Vo',
   lang: { label: 'Ngôn ngữ' },
+  theme: { label: 'Giao diện', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {
     label: 'Trang',
     split: 'Chia tiền cầu lông',

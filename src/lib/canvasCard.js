@@ -98,16 +98,16 @@ export function createCard(H) {
 // Nền sân cầu lông phủ cả ảnh.
 export function drawCourt({ ctx, canvas }) {
   const H = canvas.height;
-  ctx.fillStyle = token('court');
+  ctx.fillStyle = token('bg');
   ctx.fillRect(0, 0, W, H);
   let g = ctx.createRadialGradient(W / 2, -100, 0, W / 2, -100, H * 0.7);
-  g.addColorStop(0, token('court-hi'));
-  g.addColorStop(1, rgba(token('court-hi'), 0));
+  g.addColorStop(0, token('bg-glow'));
+  g.addColorStop(1, rgba(token('bg-glow'), 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   g = ctx.createRadialGradient(W / 2, H + 100, 0, W / 2, H + 100, H * 0.6);
-  g.addColorStop(0, token('court-deep'));
-  g.addColorStop(1, rgba(token('court-deep'), 0));
+  g.addColorStop(0, token('bg-deep'));
+  g.addColorStop(1, rgba(token('bg-deep'), 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
@@ -136,11 +136,11 @@ export function drawCourt({ ctx, canvas }) {
 // Header cao HEAD_H: logo quả cầu, tên CLB, tiêu đề (phần accent màu chanh) và logo CLB.
 export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
   const display = token('display'), body = token('body');
-  const ink = token('ink'), lime = token('lime');
+  const ink = token('ink'), accentColor = token('accent');
   const y = P;
   const lx = P + 66, ly = y + 74;
-  circle(lx, ly, 82, rgba(lime, .16));
-  circle(lx, ly, 66, lime);
+  circle(lx, ly, 82, rgba(accentColor, .16));
+  circle(lx, ly, 66, accentColor);
   drawShuttle(ctx, lx, ly, 86, ink);
 
   const rx = W - P - 66;
@@ -159,7 +159,7 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
 
   const tx = P + 170;
   const textMax = (logo ? rx - 82 - 24 : W - P) - tx;
-  text(upper(t('club')), tx, y + 44, `600 24px ${body}`, lime, { spacing: 4, max: textMax });
+  text(upper(t('club')), tx, y + 44, `600 24px ${body}`, token('accent-2'), { spacing: 4, max: textMax });
 
   const head = accent ? `${title} ` : title;
   let size = 92;
@@ -170,7 +170,7 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
     ctx.font = fitTitle();
   }
   const w1 = text(head, tx, y + 136, fitTitle(), token('white'));
-  if (accent) text(accent, tx + w1, y + 136, fitTitle(), lime);
+  if (accent) text(accent, tx + w1, y + 136, fitTitle(), accentColor);
 }
 
 // Bảng tối có chấm lưới như bảng tỉ số trên trang.

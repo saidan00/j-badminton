@@ -88,7 +88,7 @@ const aWon = computed(() => winnerSide(props.match) === 'a');
   font: 700 10px/1 var(--body);
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: var(--court-hi);
+  color: var(--paper-accent);
 }
 
 @media (max-width: 420px) {
