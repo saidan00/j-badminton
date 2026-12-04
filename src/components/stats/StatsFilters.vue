@@ -52,23 +52,23 @@ const groups = computed(() => [
   font: 600 11px/1 var(--body);
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .55);
+  color: color-mix(in srgb, var(--white) 55%, transparent);
 }
 
 button {
   height: 32px;
   padding: 0 12px;
   border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .09);
-  color: #e6f4ec;
+  border: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  background: color-mix(in srgb, var(--white) 9%, transparent);
+  color: var(--on-dark);
   font: 600 13px/1 var(--body);
   cursor: pointer;
   transition: background .15s, color .15s, border-color .15s;
 }
 
 button:hover {
-  background: rgba(255, 255, 255, .16);
+  background: color-mix(in srgb, var(--white) 16%, transparent);
 }
 
 button[aria-pressed="true"] {

@@ -85,7 +85,7 @@ async function onFile(e) {
     linear-gradient(var(--b), var(--b)) bottom left / 3px 26px,
     linear-gradient(var(--b), var(--b)) bottom right / 26px 3px,
     linear-gradient(var(--b), var(--b)) bottom right / 3px 26px,
-    #fff;
+    var(--white);
   background-repeat: no-repeat;
   cursor: pointer;
   transition: transform .15s;

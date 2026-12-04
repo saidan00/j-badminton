@@ -17,8 +17,8 @@ const { locale, t } = useI18n();
   display: inline-flex;
   padding: 3px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, .09);
-  border: 1px solid rgba(255, 255, 255, .18);
+  background: color-mix(in srgb, var(--white) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
 }
 
 button {
@@ -28,7 +28,7 @@ button {
   border: 0;
   border-radius: 99px;
   background: transparent;
-  color: rgba(255, 255, 255, .7);
+  color: color-mix(in srgb, var(--white) 70%, transparent);
   font: 700 12px/1 var(--body);
   letter-spacing: .08em;
   cursor: pointer;
@@ -36,7 +36,7 @@ button {
 }
 
 button:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 button[aria-pressed="true"] {

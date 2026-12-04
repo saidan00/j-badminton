@@ -52,11 +52,11 @@ function drawCard(r, qr, logo, fullFormula) {
   ctx.shadowBlur = 14;
   circle(P + 44, y + 52, 7, lime);
   ctx.restore();
-  text(upper(t('split.result')), P + 64, y + 60, `700 22px ${body}`, 'rgba(255, 255, 255, .7)', { spacing: 4 });
+  text(upper(t('split.result')), P + 64, y + 60, `700 22px ${body}`, rgba(token('white'), .7), { spacing: 4 });
   const totalW = text(vnd(r.total), P + BW - 40, y + 63, `700 38px ${display}`, lime, { align: 'right' });
-  text(upper(t('split.total')), P + BW - 40 - totalW - 14, y + 60, `700 22px ${body}`, 'rgba(255, 255, 255, .7)',
+  text(upper(t('split.total')), P + BW - 40 - totalW - 14, y + 60, `700 22px ${body}`, rgba(token('white'), .7),
     { align: 'right', spacing: 4 });
-  ctx.fillStyle = 'rgba(255, 255, 255, .09)';
+  ctx.fillStyle = rgba(token('white'), .09);
   ctx.fillRect(P + 40, y + 92, BW - 80, 1.5);
 
   const colW = BW / teams.length;
@@ -69,18 +69,18 @@ function drawCard(r, qr, logo, fullFormula) {
     roundRect(cx - 32, y + 126, 64, 8, 4);
     ctx.fill();
     ctx.restore();
-    text(upper(team.label), cx, y + 184, `800 46px ${display}`, '#fff', { align: 'center', spacing: 7 });
-    text(t('split.people', team.count), cx, y + 222, `500 24px ${body}`, 'rgba(255, 255, 255, .55)', { align: 'center' });
+    text(upper(team.label), cx, y + 184, `800 46px ${display}`, token('white'), { align: 'center', spacing: 7 });
+    text(t('split.people', team.count), cx, y + 222, `500 24px ${body}`, rgba(token('white'), .55), { align: 'center' });
     ctx.save();
     ctx.shadowColor = rgba(team.color, .55);
     ctx.shadowBlur = 40;
-    text(num(team.pay), cx, y + 340, `700 136px ${display}`, '#fff', { align: 'center', max: colW - 48 });
+    text(num(team.pay), cx, y + 340, `700 136px ${display}`, token('white'), { align: 'center', max: colW - 48 });
     ctx.restore();
-    text(t('split.perPerson'), cx, y + 376, `500 24px ${body}`, 'rgba(255, 255, 255, .55)', { align: 'center' });
+    text(t('split.perPerson'), cx, y + 376, `500 24px ${body}`, rgba(token('white'), .55), { align: 'center' });
   });
   if (teams.length === 2) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, .4)';
+    ctx.strokeStyle = rgba(token('white'), .4);
     ctx.lineWidth = 3;
     ctx.setLineDash([6, 10]);
     ctx.beginPath();
@@ -161,8 +161,8 @@ function drawCard(r, qr, logo, fullFormula) {
   const rules = r.equal
     ? t('split.cardRulesEqual', { step: num(ROUND_STEP) })
     : t('split.cardRules', { ratio: WOMEN_RATIO, step: num(ROUND_STEP) });
-  text(rules, W / 2, y + 62, `500 22px ${body}`, 'rgba(255, 255, 255, .6)', { align: 'center', max: BW });
-  text(t('split.cardThanks'), W / 2, y + 98, `600 22px ${body}`, 'rgba(255, 255, 255, .85)', { align: 'center' });
+  text(rules, W / 2, y + 62, `500 22px ${body}`, rgba(token('white'), .6), { align: 'center', max: BW });
+  text(t('split.cardThanks'), W / 2, y + 98, `600 22px ${body}`, rgba(token('white'), .85), { align: 'center' });
 
   return canvas;
 }

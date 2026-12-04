@@ -45,7 +45,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   display: flex;
   align-items: center;
   gap: 18px;
-  color: #fff;
+  color: var(--white);
   margin-bottom: 26px;
 }
 
@@ -58,7 +58,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   color: var(--ink);
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 7px rgba(216, 255, 60, .16), 0 14px 30px -8px rgba(0, 0, 0, .45);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--lime) 16%, transparent), 0 14px 30px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
 }
 
 .logo svg {
@@ -74,8 +74,8 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   height: 96px;
   margin-left: auto;
   border-radius: 50%;
-  background: #070d1b;
-  box-shadow: 0 0 0 4px rgba(24, 38, 61, 0.9), 0 0 0 11px rgba(59, 130, 246, 0.22), 0 14px 30px -8px rgba(0, 0, 0, .45);
+  background: var(--logo-bg);
+  box-shadow: 0 0 0 4px var(--logo-ring), 0 0 0 11px var(--logo-glow), 0 14px 30px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
   overflow: hidden;
 }
 
@@ -116,9 +116,9 @@ h1 span {
   font: 600 12px/1 var(--body);
   padding: 6px 10px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, .09);
-  border: 1px solid rgba(255, 255, 255, .18);
-  color: #e6f4ec;
+  background: color-mix(in srgb, var(--white) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  color: var(--on-dark);
   white-space: nowrap;
 }
 
@@ -149,7 +149,7 @@ h1 span {
     width: 64px;
     height: 64px;
     margin-top: 4px;
-    box-shadow: 0 0 0 3px rgba(24, 38, 61, 0.9), 0 0 0 8px rgba(59, 130, 246, 0.22), 0 10px 24px -8px rgba(0, 0, 0, .45);
+    box-shadow: 0 0 0 3px var(--logo-ring), 0 0 0 8px var(--logo-glow), 0 10px 24px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
   }
 }
 

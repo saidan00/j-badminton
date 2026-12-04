@@ -48,8 +48,8 @@ defineProps({ label: { type: String, required: true } });
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  background: var(--white);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 25%, transparent);
   transition: transform .15s;
 }
 

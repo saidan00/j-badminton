@@ -42,7 +42,7 @@ function drawShuttle(ctx, cx, cy, size, ink) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = ink;
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = token('white');
   ctx.fill(feathers);
   ctx.stroke(feathers);
   ctx.stroke(spines);
@@ -87,7 +87,7 @@ export function createCard(H) {
   };
   const panel = (x, y, w, h, color) => {
     ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, .35)';
+    ctx.shadowColor = rgba(token('shadow'), .35);
     ctx.shadowBlur = 50;
     ctx.shadowOffsetY = 20;
     ctx.fillStyle = color;
@@ -119,7 +119,7 @@ export function drawCourt({ ctx, canvas }) {
   const s = (H * 0.94) / 1340;
   ctx.translate(W / 2 - 305 * s, H / 2 - 670 * s);
   ctx.scale(s, s);
-  ctx.strokeStyle = 'rgba(255, 255, 255, .12)';
+  ctx.strokeStyle = rgba(token('white'), .12);
   ctx.lineWidth = 5;
   ctx.strokeRect(0, 0, 610, 1340);
   ctx.beginPath();
@@ -130,7 +130,7 @@ export function drawCourt({ ctx, canvas }) {
   ctx.stroke();
   ctx.setLineDash([3, 8]);
   ctx.lineWidth = 6;
-  ctx.strokeStyle = 'rgba(255, 255, 255, .25)';
+  ctx.strokeStyle = rgba(token('white'), .25);
   ctx.beginPath();
   ctx.moveTo(-30, 670); ctx.lineTo(640, 670);
   ctx.stroke();
@@ -149,9 +149,9 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
 
   const rx = W - P - 66;
   if (logo) {
-    circle(rx, ly, 82, 'rgba(59, 130, 246, 0.22)');
-    circle(rx, ly, 70, 'rgba(24, 38, 61, 0.9)');
-    circle(rx, ly, 66, '#070d1b');
+    circle(rx, ly, 82, token('logo-glow'));
+    circle(rx, ly, 70, token('logo-ring'));
+    circle(rx, ly, 66, token('logo-bg'));
     ctx.save();
     ctx.beginPath();
     ctx.arc(rx, ly, 66, 0, Math.PI * 2);
@@ -173,7 +173,7 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
     size -= 2;
     ctx.font = fitTitle();
   }
-  const w1 = text(head, tx, y + 136, fitTitle(), '#fff');
+  const w1 = text(head, tx, y + 136, fitTitle(), token('white'));
   if (accent) text(accent, tx + w1, y + 136, fitTitle(), lime);
 }
 
@@ -188,7 +188,7 @@ export function drawBoard({ ctx, roundRect, panel }, y, h) {
   g.addColorStop(1, token('board'));
   ctx.fillStyle = g;
   ctx.fillRect(P, y, BW, h);
-  ctx.fillStyle = 'rgba(255, 255, 255, .05)';
+  ctx.fillStyle = rgba(token('white'), .05);
   for (let dy = y + 4; dy < y + h; dy += 8) {
     for (let dx = P + 4; dx < P + BW; dx += 8) ctx.fillRect(dx, dy, 1.6, 1.6);
   }

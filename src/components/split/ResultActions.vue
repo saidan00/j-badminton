@@ -136,12 +136,12 @@ async function saveImage() {
 
 .btn:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
 }
 
 .btn--primary {
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
 }
 
 .btn--primary:hover {
@@ -157,7 +157,7 @@ async function saveImage() {
 .btn.is-done {
   background: var(--court);
   border-color: var(--court);
-  color: #fff;
+  color: var(--white);
 }
 
 .btn[aria-busy="true"] {

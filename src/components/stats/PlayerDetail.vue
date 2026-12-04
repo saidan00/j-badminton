@@ -110,7 +110,7 @@ const log = computed(() => [...props.stat.log].sort((x, y) => y.t.date.localeCom
   height: 24px;
   border-radius: 7px;
   border: 1px solid var(--rule);
-  background: #fff;
+  background: var(--white);
   font: 800 13px/1 var(--display);
   color: var(--muted);
 }
@@ -118,7 +118,7 @@ const log = computed(() => [...props.stat.log].sort((x, y) => y.t.date.localeCom
 .is-win .wl {
   border-color: var(--court-hi);
   background: var(--court-hi);
-  color: #fff;
+  color: var(--white);
 }
 
 .pd-text small {

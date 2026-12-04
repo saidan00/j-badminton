@@ -1,3 +1,5 @@
+import { token } from './canvasCard.js';
+
 export async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -39,7 +41,7 @@ export async function shrinkImage(file) {
     c.width = Math.round(img.naturalWidth * scale);
     c.height = Math.round(img.naturalHeight * scale);
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = token('white');
     ctx.fillRect(0, 0, c.width, c.height);
     ctx.drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', 0.92);

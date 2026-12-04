@@ -166,7 +166,7 @@ function toggle(id) {
 .row.is-top .rank b {
   background: var(--lime);
   color: var(--lime-ink);
-  box-shadow: 0 0 0 3px rgba(169, 212, 0, .25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime-deep) 25%, transparent);
 }
 
 .who button {

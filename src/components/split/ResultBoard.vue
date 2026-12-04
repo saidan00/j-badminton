@@ -63,7 +63,7 @@ const teams = computed(() => {
 }
 
 .live.is-idle i {
-  background: rgba(255, 255, 255, .35);
+  background: color-mix(in srgb, var(--white) 35%, transparent);
   box-shadow: none;
   animation: none;
 }
@@ -103,14 +103,14 @@ const teams = computed(() => {
 .per {
   margin-top: 6px;
   font: 500 12px/1 var(--body);
-  color: rgba(255, 255, 255, .55);
+  color: color-mix(in srgb, var(--white) 55%, transparent);
 }
 
 .idle-msg {
   margin-top: 18px;
   text-align: center;
   font: 500 14px/1.4 var(--body);
-  color: rgba(255, 255, 255, .6);
+  color: color-mix(in srgb, var(--white) 60%, transparent);
 }
 
 .idle-msg b {

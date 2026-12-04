@@ -28,7 +28,7 @@ const { t } = useI18n();
   --c-ink: var(--men-ink);
   border-radius: 16px;
   padding: 12px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, #fff), #fff 70%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, var(--white)), var(--white) 70%);
   border: 1.5px solid color-mix(in srgb, var(--c) 40%, var(--rule));
 }
 
@@ -69,7 +69,7 @@ const { t } = useI18n();
   letter-spacing: .04em;
   padding: 4px 7px;
   border-radius: 6px;
-  background: #fff;
+  background: var(--white);
   color: var(--c-ink);
   border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule));
 }

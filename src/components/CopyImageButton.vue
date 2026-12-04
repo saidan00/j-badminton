@@ -68,7 +68,7 @@ async function copy() {
   padding: 0;
   border: 1.5px solid var(--rule);
   border-radius: 10px;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   cursor: pointer;
   transition: background .15s, border-color .15s, color .15s, opacity .15s;
@@ -84,19 +84,19 @@ async function copy() {
 }
 
 .copy-img.is-dark {
-  border-color: rgba(255, 255, 255, .22);
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
+  border-color: color-mix(in srgb, var(--white) 22%, transparent);
+  background: color-mix(in srgb, var(--white) 8%, transparent);
+  color: var(--white);
 }
 
 .copy-img.is-dark:hover {
-  border-color: rgba(255, 255, 255, .6);
+  border-color: color-mix(in srgb, var(--white) 60%, transparent);
 }
 
 .copy-img.is-done {
   border-color: var(--court);
   background: var(--court);
-  color: #fff;
+  color: var(--white);
 }
 
 .copy-img.is-dark.is-done {
@@ -106,8 +106,8 @@ async function copy() {
 }
 
 .copy-img.is-failed {
-  border-color: #b3261e;
-  color: #b3261e;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .copy-img[aria-busy="true"] {

@@ -52,7 +52,7 @@ function step(delta) {
   display: flex;
   align-items: center;
   height: 52px;
-  background: #fff;
+  background: var(--white);
   border: 1.5px solid var(--rule);
   border-radius: 14px;
   overflow: hidden;
@@ -61,7 +61,7 @@ function step(delta) {
 
 .stepper:focus-within {
   border-color: var(--lime-deep);
-  box-shadow: 0 0 0 4px rgba(169, 212, 0, .22);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-deep) 22%, transparent);
 }
 
 .step {

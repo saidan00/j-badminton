@@ -55,8 +55,8 @@ function drawBoardTop({ ctx, text, circle }, y, label) {
   ctx.shadowBlur = 14;
   circle(P + 44, y + 52, 7, lime);
   ctx.restore();
-  text(label, P + 64, y + 60, `700 22px ${token('body')}`, 'rgba(255, 255, 255, .7)', { spacing: 4 });
-  ctx.fillStyle = 'rgba(255, 255, 255, .09)';
+  text(label, P + 64, y + 60, `700 22px ${token('body')}`, rgba(token('white'), .7), { spacing: 4 });
+  ctx.fillStyle = rgba(token('white'), .09);
   ctx.fillRect(P + 40, y + 92, BW - 80, 1.5);
 }
 
@@ -117,7 +117,7 @@ function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
   }
 
   text(t('stats.copy.updated', { date: fmtDate(today()) }), CX, y + PANEL_H + 72, `600 22px ${body}`,
-    'rgba(255, 255, 255, .75)', { align: 'center' });
+    rgba(token('white'), .75), { align: 'center' });
   return canvas;
 }
 
@@ -174,14 +174,14 @@ function drawTournament(tournament, nameOf, logo) {
     ctx.shadowColor = rgba(lime, .45);
     ctx.shadowBlur = 40;
     (result.champion?.map(nameOf) ?? ['—']).forEach((name, k) => {
-      text(upper(name), CX, y + 246 + k * CHAMP_LINE_H, `800 86px ${display}`, '#fff',
+      text(upper(name), CX, y + 246 + k * CHAMP_LINE_H, `800 86px ${display}`, token('white'),
         { align: 'center', spacing: 3, max: BW - 80 });
     });
     ctx.restore();
     if (result.final) {
       const [win, lose] = winnerSide(result.final) === 'a' ? result.final.score : [...result.final.score].reverse();
       text(t('stats.history.finalLine', { score: `${win}–${lose}`, opponents: pairName(result.runnerUp) }),
-        CX, y + 298 + (champLines - 1) * CHAMP_LINE_H, `500 26px ${body}`, 'rgba(255, 255, 255, .6)',
+        CX, y + 298 + (champLines - 1) * CHAMP_LINE_H, `500 26px ${body}`, rgba(token('white'), .6),
         { align: 'center', max: BW - 80 });
     }
   } else {
@@ -199,10 +199,10 @@ function drawTournament(tournament, nameOf, logo) {
       ctx.fill();
       ctx.restore();
       const label = tournament.teams?.[side] ?? t('stats.history.team', { side: side.toUpperCase() });
-      text(upper(label), cx, y + 184, `800 44px ${display}`, '#fff', { align: 'center', spacing: 6, max: colW - 48 });
+      text(upper(label), cx, y + 184, `800 44px ${display}`, token('white'), { align: 'center', spacing: 6, max: colW - 48 });
       const roster = wrapNames(ctx, `500 24px ${body}`, [...result.rosters[side]].map(nameOf), ' · ', colW - 72);
       roster.slice(0, 2).forEach((line, j) => {
-        text(line, cx, y + 224 + j * 32, `500 24px ${body}`, 'rgba(255, 255, 255, .6)', { align: 'center' });
+        text(line, cx, y + 224 + j * 32, `500 24px ${body}`, rgba(token('white'), .6), { align: 'center' });
       });
       ctx.save();
       ctx.globalAlpha = lost ? 0.4 : 1;
@@ -210,7 +210,7 @@ function drawTournament(tournament, nameOf, logo) {
         ctx.shadowColor = rgba(color, .55);
         ctx.shadowBlur = 40;
       }
-      text(String(result.wins[side]), cx, y + 376, `700 120px ${display}`, '#fff', { align: 'center' });
+      text(String(result.wins[side]), cx, y + 376, `700 120px ${display}`, token('white'), { align: 'center' });
       ctx.restore();
       if (won) {
         ctx.font = `800 22px ${display}`;
@@ -223,7 +223,7 @@ function drawTournament(tournament, nameOf, logo) {
       }
     });
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, .4)';
+    ctx.strokeStyle = rgba(token('white'), .4);
     ctx.lineWidth = 3;
     ctx.setLineDash([6, 10]);
     ctx.beginPath();
@@ -305,7 +305,7 @@ function drawTournament(tournament, nameOf, logo) {
           ctx.restore();
         }
         text(t(r.won ? 'stats.detail.wonShort' : 'stats.detail.lostShort'), cx, mid + 7, `700 19px ${display}`,
-          r.won ? '#fff' : muted, { align: 'center' });
+          r.won ? token('white') : muted, { align: 'center' });
       });
       text(String(row.won), IR - 14, mid + 12, `700 34px ${display}`, ink, { align: 'right' });
       cy += h;

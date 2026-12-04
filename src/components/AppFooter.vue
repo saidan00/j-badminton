@@ -37,7 +37,7 @@ const links = computed(() => {
   margin-top: 28px;
   text-align: center;
   font: 500 12px/1.5 var(--body);
-  color: rgba(255, 255, 255, .55);
+  color: color-mix(in srgb, var(--white) 55%, transparent);
 }
 
 nav {

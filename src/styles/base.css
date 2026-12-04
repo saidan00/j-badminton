@@ -21,13 +21,25 @@
   --men-ink: #0a76ad;
   --women: #ff7d6e;
   --women-ink: #c9402f;
-  --team-a: #45c3ff;
-  --team-a-ink: #0a76ad;
-  --team-b: #ff7d6e;
-  --team-b-ink: #c9402f;
+  /* Giải 2 đội dùng chung màu với nam/nữ; đổi riêng thì gán màu khác ở đây */
+  --team-a: var(--men);
+  --team-a-ink: var(--men-ink);
+  --team-b: var(--women);
+  --team-b-ink: var(--women-ink);
   --female: #ec4899;
   --board: #03130b;
   --board-2: #0b2a1c;
+  /* Chữ, viền, lớp phủ trên nền tối pha từ --white; bóng đổ pha từ --shadow (color-mix … transparent).
+     Viết đủ 6 chữ số để hàm rgba() của ảnh canvas đọc được. */
+  --white: #ffffff;
+  --shadow: #000000;
+  --on-dark: #e6f4ec;
+  --danger: #b3261e;
+  --danger-bg: #fff0ec;
+  /* Khung logo CLB (header và ảnh copy) */
+  --logo-bg: #070d1b;
+  --logo-ring: rgba(24, 38, 61, .9);
+  --logo-glow: rgba(59, 130, 246, .22);
   --radius: 22px;
   --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -85,7 +97,7 @@ button {
 .card {
   background: var(--paper);
   border-radius: var(--radius);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .55), 0 2px 0 rgba(255, 255, 255, .5) inset;
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--shadow) 55%, transparent), 0 2px 0 color-mix(in srgb, var(--white) 50%, transparent) inset;
   overflow: hidden;
 }
 
@@ -128,8 +140,8 @@ button {
 .error {
   padding: 10px 12px;
   border-radius: 12px;
-  background: #fff0ec;
-  color: #b3261e;
+  background: var(--danger-bg);
+  color: var(--danger);
   font: 600 14px/1.4 var(--body);
 }
 
@@ -144,7 +156,7 @@ button {
 .board {
   position: relative;
   padding: 16px 18px 22px;
-  color: #fff;
+  color: var(--white);
   background: radial-gradient(120% 100% at 50% 0%, var(--board-2), var(--board));
 }
 
@@ -152,7 +164,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.3px);
+  background-image: radial-gradient(color-mix(in srgb, var(--white) 5%, transparent) 1px, transparent 1.3px);
   background-size: 6px 6px;
   pointer-events: none;
 }
@@ -163,11 +175,11 @@ button {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 9%, transparent);
   font: 700 12px/1 var(--body);
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, .7);
+  color: color-mix(in srgb, var(--white) 70%, transparent);
 }
 
 .teams {
@@ -206,7 +218,7 @@ button {
   font: 500 12px/1 var(--body);
   letter-spacing: .02em;
   text-transform: none;
-  color: rgba(255, 255, 255, .55);
+  color: color-mix(in srgb, var(--white) 55%, transparent);
 }
 
 .score {
@@ -214,7 +226,7 @@ button {
   font: 700 clamp(40px, 11vw, 66px)/1 var(--display);
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
-  color: #fff;
+  color: var(--white);
   text-shadow: 0 0 26px color-mix(in srgb, var(--c) 55%, transparent);
   white-space: nowrap;
 }
@@ -222,7 +234,7 @@ button {
 .net {
   width: 2px;
   margin: 2px 0;
-  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .4) 0 4px, transparent 4px 9px);
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--white) 40%, transparent) 0 4px, transparent 4px 9px);
 }
 
 .sr-only {

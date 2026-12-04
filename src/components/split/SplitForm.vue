@@ -190,7 +190,7 @@ defineExpose({ smash });
   letter-spacing: .05em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 6px 0 var(--lime-deep), 0 16px 30px -12px rgba(0, 0, 0, .45);
+  box-shadow: 0 6px 0 var(--lime-deep), 0 16px 30px -12px color-mix(in srgb, var(--shadow) 45%, transparent);
   transition: transform .12s, box-shadow .12s, filter .12s;
 }
 
@@ -201,7 +201,7 @@ defineExpose({ smash });
 
 .cta:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--lime-deep), 0 8px 18px -10px rgba(0, 0, 0, .4);
+  box-shadow: 0 2px 0 var(--lime-deep), 0 8px 18px -10px color-mix(in srgb, var(--shadow) 40%, transparent);
 }
 
 .cta:focus-visible {

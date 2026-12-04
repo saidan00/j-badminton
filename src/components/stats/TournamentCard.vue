@@ -184,7 +184,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .board .chev {
-  color: rgba(255, 255, 255, .6);
+  color: color-mix(in srgb, var(--white) 60%, transparent);
 }
 
 .tourney[open] .chev {
@@ -242,14 +242,14 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   font: 800 clamp(30px, 8vw, 44px)/1.05 var(--display);
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 0 26px rgba(216, 255, 60, .35);
+  color: var(--white);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--lime) 35%, transparent);
   text-wrap: balance;
 }
 
 .champ-final {
   font: 500 13px/1.35 var(--body);
-  color: rgba(255, 255, 255, .6);
+  color: color-mix(in srgb, var(--white) 60%, transparent);
 }
 
 .matches {
@@ -310,7 +310,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .standings li.is-through {
-  background: color-mix(in srgb, var(--lime) 30%, #fff);
+  background: color-mix(in srgb, var(--lime) 30%, var(--white));
 }
 
 .st-rank {
@@ -342,7 +342,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 .form-dot.win {
   border-color: var(--court-hi);
   background: var(--court-hi);
-  color: #fff;
+  color: var(--white);
 }
 
 .form-dot:hover,
@@ -365,9 +365,9 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   padding: 6px 10px;
   border-radius: 8px;
   background: var(--ink);
-  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .4);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--shadow) 40%, transparent);
   font: 600 12px/1.35 var(--body);
-  color: #fff;
+  color: var(--white);
   text-align: left;
   white-space: nowrap;
   pointer-events: none;
@@ -378,7 +378,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
 }
 
 .tip-result {
-  color: rgba(255, 255, 255, .65);
+  color: color-mix(in srgb, var(--white) 65%, transparent);
 }
 
 .form-dot.win .tip-result {
