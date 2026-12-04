@@ -1,4 +1,4 @@
-import { token } from './canvasCard.js';
+import { token } from './tokens.js';
 
 export async function copyText(text) {
   try {

@@ -2,6 +2,7 @@
 // bảng tối và các hàm vẽ chữ/khối. Ảnh rộng 1080px, mọi màu lấy từ CSS token cho khớp với trang.
 import { t, upper } from '@/i18n.js';
 import { SHUTTLE } from './shuttle.js';
+import { rgba, token } from './tokens.js';
 
 export const W = 1080;
 export const P = 60;
@@ -9,12 +10,7 @@ export const GAP = 24;
 export const BW = W - P * 2;
 export const HEAD_H = 180;
 
-export const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
-
-export const rgba = (hex, a) => {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-};
+export { rgba, token };
 
 export function fontsReady() {
   if (!document.fonts) return Promise.resolve();
