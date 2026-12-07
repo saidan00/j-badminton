@@ -70,30 +70,39 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   transform: rotate(-32deg);
 }
 
-/* Khung tròn nền tối, ảnh vuông phủ kín khung (ảnh đã chừa lề để cả logo nằm trong vòng tròn) */
+/* Viền vàng kim loại là nền gradient lộ ra ở phần padding quanh khung tròn nền tối 96px.
+   Margin âm để viền nằm ngoài khung, không đẩy bố cục. */
 .logo-wrapper {
   flex: none;
-  width: 96px;
-  height: 96px;
-  margin-left: auto;
+  width: 104px;
+  height: 104px;
+  margin: -4px -4px -4px auto;
+  padding: 4px;
   border-radius: 50%;
-  background: var(--logo-bg);
-  box-shadow: 0 0 0 4px var(--logo-ring), 0 0 0 11px var(--logo-glow), 0 14px 30px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
-  overflow: hidden;
+  background: linear-gradient(var(--metal-angle), var(--gold-metal));
+  box-shadow: 0 0 0 7px var(--logo-glow), 0 14px 30px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
 }
 
+/* Ảnh vuông phủ kín khung tròn (ảnh đã chừa lề để cả logo nằm trong vòng tròn) */
 .club-logo {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  background: var(--logo-bg);
   object-fit: cover;
 }
 
+/* Tên CLB tô bằng gradient của theme (The Bad Squad: vàng kim loại, Lime Smash: một màu) */
 .eyebrow {
+  width: fit-content;
   font: 600 12px/1 var(--body);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  background: linear-gradient(var(--metal-angle), var(--club-name-fill));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 h1 {
@@ -147,11 +156,13 @@ h1 span {
     white-space: nowrap;
   }
 
+  /* Khung 64px, viền 3px; khung vẫn cách mép trên 4px như logo cầu */
   .logo-wrapper {
-    width: 64px;
-    height: 64px;
-    margin-top: 4px;
-    box-shadow: 0 0 0 3px var(--logo-ring), 0 0 0 8px var(--logo-glow), 0 10px 24px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
+    width: 70px;
+    height: 70px;
+    margin: 1px -3px -3px auto;
+    padding: 3px;
+    box-shadow: 0 0 0 5px var(--logo-glow), 0 10px 24px -8px color-mix(in srgb, var(--shadow) 45%, transparent);
   }
 }
 

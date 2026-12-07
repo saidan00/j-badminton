@@ -22,10 +22,13 @@
   --shadow: #000000;
   --danger: #b3261e;
   --danger-bg: #fff0ec;
-  /* Khung logo CLB (header và ảnh copy): logo.png nền trong suốt, nền đen và viền vàng theo màu gốc của logo */
+  /* Khung logo CLB (header và ảnh copy): logo.png nền trong suốt, nền đen theo màu gốc của logo */
   --logo-bg: #14110f;
-  --logo-ring: rgba(201, 162, 75, .55);
   --logo-glow: rgba(201, 162, 75, .14);
+  /* Vàng kim loại 2D giống logo: góc và các điểm màu của linear-gradient, dùng cho viền logo.
+     Ảnh copy cũng đọc hai token này để vẽ gradient canvas, nên chỉ ghi dạng "màu vị trí%". */
+  --metal-angle: 152deg;
+  --gold-metal: #6e4f1c 0%, #b98f3c 16%, #f6e4a2 30%, #e2c472 40%, #a67f32 52%, #7a5821 64%, #d9b863 78%, #f3dc94 88%, #9c7630 100%;
   --radius: 22px;
   --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

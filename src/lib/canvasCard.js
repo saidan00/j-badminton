@@ -133,10 +133,28 @@ export function drawCourt({ ctx, canvas }) {
   ctx.restore();
 }
 
+// linear-gradient(angle, stops) của CSS thành gradient canvas phủ khung x, y, w, h.
+// stops là giá trị token dạng "màu vị trí%, …" (--gold-metal, --club-name-fill).
+function cssLinearGradient(ctx, angle, stops, x, y, w, h) {
+  const a = parseFloat(angle) * Math.PI / 180;
+  const dx = Math.sin(a), dy = -Math.cos(a);
+  const half = (Math.abs(w * dx) + Math.abs(h * dy)) / 2;
+  const cx = x + w / 2, cy = y + h / 2;
+  const g = ctx.createLinearGradient(cx - dx * half, cy - dy * half, cx + dx * half, cy + dy * half);
+  const list = stops.split(/,(?![^(]*\))/).map((s) => s.trim()).filter(Boolean);
+  list.forEach((stop, i) => {
+    const m = stop.match(/^(.+?)\s+(-?[\d.]+)%$/);
+    const pos = m ? Number(m[2]) / 100 : i / Math.max(1, list.length - 1);
+    g.addColorStop(Math.min(1, Math.max(0, pos)), m ? m[1] : stop);
+  });
+  return g;
+}
+
 // Header cao HEAD_H: logo quả cầu, tên CLB, tiêu đề (phần accent màu chanh) và logo CLB.
 export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
   const display = token('display'), body = token('body');
   const ink = token('ink'), accentColor = token('accent');
+  const metalAngle = token('metal-angle');
   const y = P;
   const lx = P + 66, ly = y + 74;
   circle(lx, ly, 82, rgba(accentColor, .16));
@@ -146,7 +164,7 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
   const rx = W - P - 66;
   if (logo) {
     circle(rx, ly, 82, token('logo-glow'));
-    circle(rx, ly, 70, token('logo-ring'));
+    circle(rx, ly, 70, cssLinearGradient(ctx, metalAngle, token('gold-metal'), rx - 70, ly - 70, 140, 140));
     circle(rx, ly, 66, token('logo-bg'));
     ctx.save();
     ctx.beginPath();
@@ -159,7 +177,14 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
 
   const tx = P + 170;
   const textMax = (logo ? rx - 82 - 24 : W - P) - tx;
-  text(upper(t('club')), tx, y + 44, `600 24px ${body}`, token('accent-2'), { spacing: 4, max: textMax });
+  // Tên CLB tô gradient như trên trang: đo bề rộng chữ trước để gradient phủ đúng khung chữ (cao bằng cỡ chữ).
+  const club = upper(t('club')), clubFont = `600 24px ${body}`;
+  ctx.font = clubFont;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+  const clubW = Math.min(ctx.measureText(club).width, textMax);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  const clubFill = cssLinearGradient(ctx, metalAngle, token('club-name-fill'), tx, y + 44 - 20, clubW, 24);
+  text(club, tx, y + 44, clubFont, clubFill, { spacing: 4, max: textMax });
 
   const head = accent ? `${title} ` : title;
   let size = 92;

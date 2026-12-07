@@ -13,8 +13,10 @@
   --accent: #f93822;
   --accent-deep: #c8270f;
   --on-accent: #14110f;
-  /* Nhấn phụ: tên CLB, nhãn nhà vô địch */
+  /* Nhấn phụ: nhãn nhà vô địch */
   --accent-2: #c9a24b;
+  /* Tên CLB trên header: các điểm màu gradient (cùng góc --metal-angle). Vàng kim loại sáng hơn viền logo để chữ nhỏ vẫn dễ đọc */
+  --club-name-fill: #b98f3c 0%, #f6e4a2 25%, #c9a24b 45%, #9c7630 60%, #e8cd80 80%, #b98f3c 100%;
   /* Thẻ nội dung; paper-accent là màu nhấn đặt trên nền thẻ, đậm hơn để chữ đủ tương phản */
   --paper: #f4ede1;
   --paper-2: #ebe2d2;
@@ -37,6 +39,7 @@
   --accent-deep: #a9d400;
   --on-accent: #182300;
   --accent-2: #d8ff3c;
+  --club-name-fill: var(--accent-2) 0%, var(--accent-2) 100%;
   --paper: #fbfcf8;
   --paper-2: #eff3ea;
   --paper-accent: #13804f;
