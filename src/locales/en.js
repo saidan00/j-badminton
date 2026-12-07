@@ -1,5 +1,5 @@
 export default {
-  club: 'Jay Badminton Club',
+  club: 'The Bad Squad',
   lang: { label: 'Language' },
   theme: { label: 'Theme', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {

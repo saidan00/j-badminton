@@ -1,5 +1,5 @@
 export default {
-  club: 'CLB Cầu Lông Huy Vo',
+  club: 'The Bad Squad',
   lang: { label: 'Ngôn ngữ' },
   theme: { label: 'Giao diện', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {
