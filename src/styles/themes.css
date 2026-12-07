@@ -1,7 +1,6 @@
 /* Mỗi theme là một khối :root[data-theme="…"] khai báo đủ các token dưới đây.
    Thêm theme mới: chép một khối, đổi màu, thêm id vào THEMES (src/composables/useTheme.js)
-   và tên hiển thị ở theme.options trong src/locales/*.js.
-   Hex viết đủ 6 chữ số vì ảnh canvas đọc token qua hàm rgba(). */
+   và tên hiển thị ở theme.options trong src/locales/*.js. */
 
 /* The Bad Squad: bộ màu CLB (đỏ #f93822, đen #14110f, kem #f4ede1, vàng #c9a24b). Theme mặc định. */
 :root,

@@ -17,8 +17,7 @@
   --team-b: var(--women);
   --team-b-ink: var(--women-ink);
   --female: #ec4899;
-  /* Chữ, viền, lớp phủ trên nền tối pha từ --white; bóng đổ pha từ --shadow (color-mix … transparent).
-     Viết đủ 6 chữ số để hàm rgba() của ảnh canvas đọc được. */
+  /* Chữ, viền, lớp phủ trên nền tối pha từ --white; bóng đổ pha từ --shadow (color-mix … transparent). */
   --white: #ffffff;
   --shadow: #000000;
   --danger: #b3261e;
