@@ -8,7 +8,8 @@ const numberFormat = () => {
   return formatters[tag];
 };
 
-export const num = (n) => numberFormat().format(Math.round(n));
+// + 0 để -0 (vd. Math.round(-0.3)) không in ra "-0".
+export const num = (n) => numberFormat().format(Math.round(n) + 0);
 export const vnd = (n) => num(n) + 'đ';
 export const dec = (n) => String(Math.round(n * 100) / 100);
 export const digits = (s) => String(s).replace(/\D/g, '');

@@ -13,7 +13,8 @@ export const splitRules = (equal = false) => [
   t('split.rules.rounding', { step: num(ROUND_STEP) }),
 ];
 
-export const roundUp = (n) => Math.ceil(n / ROUND_STEP - 1e-9) * ROUND_STEP;
+// + 0 đổi -0 thành 0: tiền 0đ thì Math.ceil(-1e-9) ra -0, in ra thành "-0đ".
+export const roundUp = (n) => Math.ceil(n / ROUND_STEP - 1e-9) * ROUND_STEP + 0;
 export const shuttleCost = (shuttles, tubePrice) => shuttles / SHUTTLES_PER_TUBE * tubePrice;
 export const totalWeight = (men, women) => men + women * WOMEN_RATIO;
 
