@@ -22,10 +22,10 @@
   --shadow: #000000;
   --danger: #b3261e;
   --danger-bg: #fff0ec;
-  /* Khung logo CLB (header và ảnh copy) */
-  --logo-bg: #070d1b;
-  --logo-ring: rgba(24, 38, 61, .9);
-  --logo-glow: rgba(59, 130, 246, .22);
+  /* Khung logo CLB (header và ảnh copy): logo.png nền trong suốt, nền đen và viền vàng theo màu gốc của logo */
+  --logo-bg: #14110f;
+  --logo-ring: rgba(201, 162, 75, .55);
+  --logo-glow: rgba(201, 162, 75, .14);
   --radius: 22px;
   --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

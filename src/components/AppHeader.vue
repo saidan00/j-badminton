@@ -70,7 +70,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   transform: rotate(-32deg);
 }
 
-/* Khung tròn nền tối, ảnh phóng nhẹ cho kín viền */
+/* Khung tròn nền tối, ảnh vuông phủ kín khung (ảnh đã chừa lề để cả logo nằm trong vòng tròn) */
 .logo-wrapper {
   flex: none;
   width: 96px;
@@ -87,7 +87,6 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.1);
 }
 
 .eyebrow {

@@ -153,7 +153,7 @@ export function drawHeader({ ctx, text, circle }, { title, accent, logo }) {
     ctx.arc(rx, ly, 66, 0, Math.PI * 2);
     ctx.clip();
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(logo, rx - 57, ly - 57, 114, 114);
+    ctx.drawImage(logo, rx - 66, ly - 66, 132, 132);
     ctx.restore();
   }
 
