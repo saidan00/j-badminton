@@ -10,9 +10,9 @@ import ToastMessage from './components/ToastMessage.vue';
 const { t } = useI18n();
 const route = useRoute();
 
-// Tiêu đề tab đổi theo trang và ngôn ngữ.
+// Tiêu đề tab đổi theo trang và ngôn ngữ, có tiền tố TBS (The Bad Squad) như trong index.html.
 watchEffect(() => {
-  document.title = t(`${route.meta.i18nKey ?? 'split'}.docTitle`);
+  document.title = `TBS - ${t(`${route.meta.i18nKey ?? 'split'}.docTitle`)}`;
 });
 </script>
 
