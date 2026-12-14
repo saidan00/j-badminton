@@ -15,5 +15,6 @@
   { "id": "tung", "name": "Tùng", "gender": "M" },
   { "id": "tinh", "name": "Tính", "gender": "M" },
   { "id": "tuan", "name": "Tuấn", "gender": "M", "aliases": ["anh Tuấn"] },
-  { "id": "phat", "name": "Phát", "gender": "M" }
+  { "id": "phat", "name": "Phát", "gender": "M" },
+  { "id": "andrew", "name": "An Drew", "gender": "M", "aliases": ["Hoàng"] }
 ]
