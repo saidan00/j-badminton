@@ -35,5 +35,37 @@
       { "stage": "semi", "a": ["hung", "kiet"], "b": ["anhhung", "thuan"], "score": [21, 14] },
       { "stage": "final", "a": ["cuong", "thinh"], "b": ["hung", "kiet"], "score": [30, 23] }
     ]
+  },
+  {
+    "id": "2026-cup",
+    "type": "quarterly",
+    "name": "THE BAD SQUAD CUP 2026",
+    "date": "2026-12-13",
+    "format": "league",
+    "teams": [
+      { "id": "A", "name": "Team A", "players": ["khuong", "hanh", "phat", "thuan"] },
+      { "id": "B", "name": "Team B", "players": ["anhhung", "thinh", "tung", "minh"] },
+      { "id": "C", "name": "Team C", "players": ["cuong", "kiet", "tinh", "loc"] },
+      { "id": "D", "name": "Team D", "players": ["hung", "huy", "binh", "andrew"] }
+    ],
+    "matches": [
+      { "stage": "round", "round": 1, "a": ["thuan", "phat"], "b": ["tung", "minh"], "score": [18, 21] },
+      { "stage": "round", "round": 1, "a": ["phat", "khuong"], "b": ["anhhung", "thinh"], "score": [21, 18] },
+      { "stage": "round", "round": 1, "a": ["hanh", "khuong"], "b": ["anhhung", "tung"], "score": [15, 21] },
+      { "stage": "round", "round": 1, "a": ["tinh", "loc"], "b": ["binh", "huy"], "score": [22, 20] },
+      { "stage": "round", "round": 1, "a": ["cuong", "kiet"], "b": ["hung", "huy"], "score": [16, 21] },
+      { "stage": "round", "round": 1, "a": ["cuong", "tinh"], "b": ["hung", "andrew"], "score": [21, 14] },
+      { "stage": "round", "round": 2, "a": ["hanh", "thuan"], "b": ["loc", "kiet"], "score": [13, 21] },
+      { "stage": "round", "round": 2, "a": ["khuong", "phat"], "b": ["cuong", "tinh"], "score": [19, 21] },
+      { "stage": "round", "round": 2, "a": ["thuan", "phat"], "b": ["cuong", "kiet"], "score": [10, 21] },
+      { "stage": "round", "round": 2, "a": ["anhhung", "minh"], "b": ["binh", "andrew"], "score": [21, 17] },
+      { "stage": "round", "round": 2, "a": ["tung", "thinh"], "b": ["hung", "huy"], "score": [10, 21] },
+      { "stage": "round", "round": 2, "a": ["anhhung", "tung"], "b": ["hung", "binh"], "score": [21, 9] },
+      { "stage": "third", "a": ["phat", "hanh"], "b": ["binh", "andrew"], "score": [21, 13] },
+      { "stage": "third", "a": ["khuong", "hanh"], "b": ["huy", "andrew"], "score": [18, 21] },
+      { "stage": "third", "a": ["khuong", "thuan"], "b": ["hung", "huy"], "score": [18, 21] },
+      { "stage": "final", "a": ["thinh", "minh"], "b": ["kiet", "loc"], "score": [21, 19] },
+      { "stage": "final", "a": ["anhhung", "tung"], "b": ["tinh", "kiet"], "score": [21, 17] }
+    ]
   }
 ]
