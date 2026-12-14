@@ -238,10 +238,16 @@ function onDialogClick(e) {
   user-select: none;
   -webkit-user-select: none;
   transition: background .12s, transform .12s, opacity .2s, border-color .2s, box-shadow .2s;
+  /* Giữ ô trên một lớp riêng suốt: Chrome Android không phải tách/gộp lớp mỗi lần bấm,
+     tránh vẽ sót nền dưới số đang nảy */
+  will-change: transform;
 }
 
-.tap:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--c) 16%, transparent);
+/* Chỉ thiết bị có chuột mới sáng ô khi rê; trên điện thoại :hover dính lại sau khi chạm */
+@media (hover: hover) {
+  .tap:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+  }
 }
 
 .tap:active:not(:disabled) {
