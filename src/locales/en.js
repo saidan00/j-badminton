@@ -222,7 +222,7 @@ export default {
     reset: 'Reset',
     confirm: {
       title: 'Reset the game?',
-      body: 'The {a}–{b} score goes back to 0–0 and cannot be undone.',
+      body: 'The {a}–{b} score, team names and sides go back to the start. This cannot be undone.',
       cancel: 'Cancel',
     },
   },

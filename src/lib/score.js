@@ -16,9 +16,10 @@ export const isWon = (own, other) => own >= CAP || (own >= TARGET && own - other
 
 // Cả ván là một dãy thao tác: 0/1 là đội 0/1 được 1 điểm, SWAP là đổi sân.
 // Điểm, vị trí và đội giao cầu đều tính lại từ dãy này, nên hoàn tác chỉ là bỏ thao tác cuối.
-export function replay(log, startSwapped = false) {
+// Ván nào cũng bắt đầu với đội 0 bên trái.
+export function replay(log) {
   const scores = [0, 0];
-  let swapped = startSwapped;
+  let swapped = false;
   let server = null;
   for (const step of log) {
     if (step === SWAP) {
