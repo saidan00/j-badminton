@@ -115,14 +115,16 @@ export default {
     tournament: { monthly: 'Giải tháng {m}/{y}', quarterly: 'Giải quý {q}/{y}' },
     ranking: {
       title: 'Bảng xếp hạng',
-      hint: 'Theo tỉ lệ thắng, từ {n} trận',
+      hint: 'Theo điểm, rồi tỉ lệ thắng',
+      points: 'Điểm',
+      pointsHint: 'Tổng điểm các giải được tính',
       player: 'Người chơi',
       wins: 'Thắng',
       winsHint: 'Số trận thắng / tổng số trận',
       rate: 'Tỉ lệ',
       loading: 'Đang tải…',
       empty: 'Chưa có trận nào.',
-      lowNote: 'Chữ mờ: chưa đủ {n} trận nên chưa xếp hạng.',
+      note: 'Điểm mỗi giải = điểm thứ hạng (vô địch {p1}, á quân {p2}, hạng 3: {p3}, hạng 4: {p4}, tham gia {play}) + {win} điểm mỗi trận thắng. Giải quý nhân {q} điểm thứ hạng, giải đồng đội tính {team}%. Mỗi năm cộng {best} giải điểm cao nhất.',
     },
     female: 'Nữ',
     detail: {

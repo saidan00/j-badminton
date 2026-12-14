@@ -1,8 +1,23 @@
 import { DATA_URL } from '@/config.js';
 import { t } from '@/i18n.js';
 
-// Dưới số trận này thì vẫn hiện nhưng chưa xếp hạng, tránh 1 trận thắng 1 là 100%.
-export const MIN_MATCHES = 4;
+// Điểm xếp hạng: mỗi giải = điểm thứ hạng + 1 điểm mỗi trận thắng. Điểm thứ hạng nhân đôi ở giải quý và
+// chỉ tính 70% ở giải đồng đội (cả đội cùng hưởng một thứ hạng); "tham gia" là ai không có thứ hạng
+// (vòng bảng, đội thua của giải 2 đội…). Mỗi năm chỉ cộng bestOf giải điểm cao nhất của mỗi người.
+export const SCORING = {
+  place: { 1: 10, 2: 7, 3: 5, 4: 4 },
+  play: 2,
+  win: 1,
+  tier: { monthly: 1, quarterly: 2 },
+  team: 0.7,
+  bestOf: 8,
+};
+const TEAM_FORMATS = ['teams', 'league'];
+// Tham số cho dòng giải thích cách tính điểm.
+export const scoringParams = () => ({
+  p1: SCORING.place[1], p2: SCORING.place[2], p3: SCORING.place[3], p4: SCORING.place[4],
+  play: SCORING.play, win: SCORING.win, q: SCORING.tier.quarterly, team: Math.round(SCORING.team * 100), best: SCORING.bestOf,
+});
 const TYPES = ['monthly', 'quarterly'];
 // format "teams": 2 đội đấu nhiều trận đôi (mặc định). "groups": các cặp đấu vòng bảng rồi đấu loại trực tiếp.
 // "league": nhiều đội (khai báo ở teams) đấu vòng tròn theo lượt, rồi chung kết và tranh hạng 3;
@@ -133,6 +148,8 @@ export function teamResult(t) {
   const winner = wins.a > wins.b ? 'a' : wins.b > wins.a ? 'b' : null;
   return {
     rosters, wins, winner,
+    // Giải 2 đội chỉ có vô địch; đội thua tính là tham gia.
+    places: new Map(winner ? [...rosters[winner]].map((id) => [id, 1]) : []),
     players: new Set([...rosters.a, ...rosters.b]),
     champions: new Set(winner ? rosters[winner] : []),
   };
@@ -171,8 +188,15 @@ export function groupResult(t) {
     }));
   const final = knockout.find((m) => m.stage === 'final') ?? null;
   const champion = final ? final[winnerSide(final)] : null;
+  // Thua bán kết đồng hạng 3 (không đánh tranh hạng 3).
+  const places = new Map();
+  knockout.filter((m) => m.stage === 'semi').forEach((m) => m[other(winnerSide(m))].forEach((id) => places.set(id, 3)));
+  if (final) {
+    final[other(winnerSide(final))].forEach((id) => places.set(id, 2));
+    champion.forEach((id) => places.set(id, 1));
+  }
   return {
-    groups, knockout, final, champion,
+    groups, knockout, final, champion, places,
     runnerUp: final ? final[other(winnerSide(final))] : null,
     players: new Set(t.matches.flatMap((m) => [...m.a, ...m.b])),
     champions: new Set(champion ?? []),
@@ -222,8 +246,12 @@ export function leagueResult(t) {
     .sort((x, y) => y.won - x.won || y.setDiff - x.setDiff || y.pointDiff - x.pointDiff);
   const loser = (tie) => (tie?.winner ? (tie.winner === tie.a ? tie.b : tie.a) : null);
   const champion = final?.winner ?? null;
+  const places = new Map();
+  [[champion, 1], [loser(final), 2], [third?.winner, 3], [loser(third), 4]].forEach(([team, place]) => {
+    if (team) teams.get(team).players.forEach((id) => places.set(id, place));
+  });
   return {
-    teams, ties, standings, final, third, champion,
+    teams, ties, standings, final, third, champion, places,
     runnerUp: loser(final),
     thirdPlace: third?.winner ?? null,
     players: new Set(t.matches.flatMap((m) => [...m.a, ...m.b])),
@@ -233,20 +261,47 @@ export function leagueResult(t) {
 
 const RESULTS = { groups: groupResult, league: leagueResult };
 
+// Điểm thứ hạng của một người ở một giải (xem SCORING).
+export function placePoints(t, place) {
+  const base = SCORING.place[place];
+  const tier = SCORING.tier[t.type] ?? 1;
+  if (!base) return SCORING.play * tier;
+  return Math.round(base * tier * (TEAM_FORMATS.includes(t.format ?? 'teams') ? SCORING.team : 1));
+}
+
+// Mỗi người: điểm từng giải (results), giải nào nằm trong bestOf giải cao nhất năm đó thì counted, points là tổng.
+function scorePoints(s) {
+  for (const r of s.results) r.points = r.placePoints + r.wins * SCORING.win;
+  const byYear = new Map();
+  for (const r of s.results) {
+    const y = r.t.date.slice(0, 4);
+    byYear.set(y, [...(byYear.get(y) ?? []), r]);
+  }
+  for (const list of byYear.values()) {
+    [...list].sort((x, y) => y.points - x.points).forEach((r, i) => { r.counted = i < SCORING.bestOf; });
+  }
+  s.points = s.results.reduce((sum, r) => sum + (r.counted ? r.points : 0), 0);
+}
+
 export function buildStats(list) {
   const stats = new Map();
   const entry = (id) => {
     if (!stats.has(id)) {
-      stats.set(id, { id, played: 0, won: 0, events: 0, titles: 0, partners: new Map(), log: [] });
+      stats.set(id, { id, played: 0, won: 0, events: 0, titles: 0, points: 0, results: [], partners: new Map(), log: [] });
     }
     return stats.get(id);
   };
 
   for (const t of list) {
+    const results = new Map();
     for (const id of t.result.players) {
       const s = entry(id);
       s.events++;
       if (t.result.champions.has(id)) s.titles++;
+      const place = t.result.places.get(id) ?? null;
+      const r = { t, place, placePoints: placePoints(t, place), wins: 0 };
+      s.results.push(r);
+      results.set(id, r);
     }
 
     t.matches.forEach((m, i) => {
@@ -257,7 +312,10 @@ export function buildStats(list) {
         for (const id of m[side]) {
           const s = entry(id);
           s.played++;
-          if (won) s.won++;
+          if (won) {
+            s.won++;
+            results.get(id).wins++;
+          }
 
           const partner = m[side].find((x) => x !== id);
           if (partner) {
@@ -272,22 +330,22 @@ export function buildStats(list) {
       }
     });
   }
+  stats.forEach(scorePoints);
   return [...stats.values()];
 }
 
-// Cùng tỉ lệ và số trận thắng thì đồng hạng (1, 2, 2, 4…); trong cùng hạng xếp theo tên.
-const sameRank = (x, y) => x.won * y.played === y.won * x.played && x.won === y.won;
+// Xếp theo điểm, bằng điểm thì theo tỉ lệ thắng; cùng điểm và tỉ lệ thì đồng hạng (1, 2, 2, 4…),
+// trong cùng hạng xếp theo tên.
+const sameRank = (x, y) => x.points === y.points && x.won * y.played === y.won * x.played;
 
 export function rankRows(stats, nameOf) {
-  const byRank = (x, y) => rate(y) - rate(x) || y.won - x.won
+  const byRank = (x, y) => y.points - x.points || rate(y) - rate(x) || y.won - x.won
     || nameOf(x.id).localeCompare(nameOf(y.id), 'vi');
-  const ranked = stats.filter((s) => s.played >= MIN_MATCHES).sort(byRank);
-  const low = stats.filter((s) => s.played < MIN_MATCHES).sort(byRank);
+  const sorted = [...stats].sort(byRank);
   let rank = 0;
-  return [...ranked, ...low].map((s, i) => {
-    const isLow = s.played < MIN_MATCHES;
-    if (!isLow && (i === 0 || !sameRank(ranked[i - 1], s))) rank = i + 1;
-    return { s, isLow, rank: isLow ? null : rank };
+  return sorted.map((s, i) => {
+    if (i === 0 || !sameRank(sorted[i - 1], s)) rank = i + 1;
+    return { s, rank };
   });
 }
 

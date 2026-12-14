@@ -5,7 +5,7 @@ import {
   BW, createCard, drawBoard, drawCourt, drawHeader, fontsReady, GAP, HEAD_H, P, rgba, toPng, token, W,
 } from './canvasCard.js';
 import { pct, today } from './format.js';
-import { fmtDate, kindOf, MIN_MATCHES, rate, teamLabel, titleOf, winnerSide } from './stats.js';
+import { fmtDate, kindOf, rate, scoringParams, teamLabel, titleOf, winnerSide } from './stats.js';
 
 const IX = P + 48;
 const IR = P + BW - 48;
@@ -63,9 +63,10 @@ function drawBoardTop({ ctx, text, circle }, y, label) {
 function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
   const display = token('display'), body = token('body');
   const ink = token('ink'), muted = token('muted'), accentColor = token('accent');
-  const ROW_H = 66, LIST_TOP = 196;
-  const hasLow = rows.some((row) => row.isLow);
-  const PANEL_H = LIST_TOP + rows.length * ROW_H + (hasLow ? 80 : 30);
+  const ROW_H = 66, LIST_TOP = 196, NOTE_LINE = 32;
+  // Dòng giải thích cách tính điểm ở cuối, ngắt dòng theo bề ngang bảng.
+  const note = wrapNames(document.createElement('canvas').getContext('2d'), `500 22px ${body}`, t('stats.ranking.note', scoringParams()).split(' '), ' ', IR - IX);
+  const PANEL_H = LIST_TOP + rows.length * ROW_H + 40 + note.length * NOTE_LINE + 20;
   const H = P + HEAD_H + PANEL_H + 120;
 
   const card = createCard(H);
@@ -80,41 +81,40 @@ function drawRanking({ rows, nameOf, isFemale, subtitle }, logo) {
   if (subtitle) {
     text(subtitle, IR, y + 72, `600 24px ${body}`, muted, { align: 'right', max: IR - (IX + nw + tw + 40) });
   }
-  text(t('stats.ranking.hint', { n: MIN_MATCHES }), IX, y + 118, `500 24px ${body}`, muted);
+  text(t('stats.ranking.hint'), IX, y + 118, `500 24px ${body}`, muted);
 
-  const colWins = IR - 150;
+  // Điểm là cột chính; thắng/trận và tỉ lệ là cột phụ, chữ nhỏ và nhạt hơn.
+  const colPoints = IR - 290, colWins = IR - 140;
   const head = `600 20px ${body}`;
   text('#', IX + 24, y + 176, head, muted, { align: 'center' });
   text(upper(t('stats.ranking.player')), IX + 70, y + 176, head, muted, { spacing: 2 });
+  text(upper(t('stats.ranking.points')), colPoints, y + 176, head, muted, { align: 'right', spacing: 2 });
   text(upper(t('stats.ranking.wins')), colWins, y + 176, head, muted, { align: 'right', spacing: 2 });
   text(upper(t('stats.ranking.rate')), IR, y + 176, head, muted, { align: 'right', spacing: 2 });
   ctx.fillStyle = ink;
   ctx.fillRect(IX, y + 192, IR - IX, 3);
 
-  rows.forEach(({ s, isLow, rank }, i) => {
+  rows.forEach(({ s, rank }, i) => {
     const top = y + LIST_TOP + i * ROW_H;
     const base = top + 44;
-    // Chưa đủ số trận thì vẽ mờ như trên trang.
-    ctx.globalAlpha = isLow ? 0.5 : 1;
     if (rank === 1) {
       circle(IX + 24, top + ROW_H / 2, 27, rgba(accentColor, .3));
       circle(IX + 24, top + ROW_H / 2, 22, accentColor);
     }
-    text(isLow ? '–' : String(rank), IX + 24, base, `800 28px ${display}`, rank === 1 ? token('on-accent') : ink,
+    text(String(rank), IX + 24, base, `800 28px ${display}`, rank === 1 ? token('on-accent') : ink,
       { align: 'center' });
-    const name = text(nameOf(s.id), IX + 70, base - 2, `600 30px ${body}`, ink, { max: colWins - 160 - IX - 70 });
+    const name = text(nameOf(s.id), IX + 70, base - 2, `600 30px ${body}`, ink, { max: colPoints - 110 - IX - 70 });
     if (isFemale(s.id)) drawFemale(ctx, IX + 70 + name + 8, top + 20, 24, token('female'));
-    text(`${s.won}/${s.played}`, colWins, base, `700 34px ${display}`, ink, { align: 'right' });
-    text(pct(rate(s)), IR, base, `700 34px ${display}`, ink, { align: 'right' });
-    ctx.globalAlpha = 1;
+    text(String(s.points), colPoints, base, `700 38px ${display}`, ink, { align: 'right' });
+    text(`${s.won}/${s.played}`, colWins, base - 1, `700 30px ${display}`, muted, { align: 'right' });
+    text(pct(rate(s)), IR, base - 1, `700 30px ${display}`, muted, { align: 'right' });
     ctx.fillStyle = token('rule');
     ctx.fillRect(IX, top + ROW_H - 1, IR - IX, 1.5);
   });
 
-  if (hasLow) {
-    text(t('stats.ranking.lowNote', { n: MIN_MATCHES }), IX, y + LIST_TOP + rows.length * ROW_H + 52,
-      `500 22px ${body}`, muted, { max: IR - IX });
-  }
+  note.forEach((line, k) => {
+    text(line, IX, y + LIST_TOP + rows.length * ROW_H + 52 + k * NOTE_LINE, `500 22px ${body}`, muted);
+  });
 
   text(t('stats.copy.updated', { date: fmtDate(today()) }), CX, y + PANEL_H + 72, `600 22px ${body}`,
     rgba(token('white'), .75), { align: 'center' });

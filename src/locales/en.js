@@ -115,14 +115,16 @@ export default {
     tournament: { monthly: 'Monthly {m}/{y}', quarterly: 'Quarterly Q{q}/{y}' },
     ranking: {
       title: 'Rankings',
-      hint: 'By win rate, min. {n} matches',
+      hint: 'By points, then win rate',
+      points: 'Pts',
+      pointsHint: 'Total points from counted tournaments',
       player: 'Player',
       wins: 'Wins',
       winsHint: 'Matches won / matches played',
       rate: 'Win %',
       loading: 'Loading…',
       empty: 'No matches yet.',
-      lowNote: 'Faded: fewer than {n} matches, not ranked yet.',
+      note: 'Points per tournament = placing points (winner {p1}, runner-up {p2}, 3rd {p3}, 4th {p4}, played {play}) + {win} per match won. Quarterly placing points ×{q}, team events count {team}%. Best {best} tournaments per year count.',
     },
     female: 'Female',
     detail: {

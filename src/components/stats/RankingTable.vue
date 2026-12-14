@@ -6,7 +6,7 @@ import ChevronIcon from '@/components/icons/ChevronIcon.vue';
 import FemaleIcon from '@/components/icons/FemaleIcon.vue';
 import { LOGO_URL } from '@/config.js';
 import { pct, today } from '@/lib/format.js';
-import { fmtDate, MIN_MATCHES, rankRows, rate } from '@/lib/stats.js';
+import { fmtDate, rankRows, rate, scoringParams } from '@/lib/stats.js';
 import { renderRanking } from '@/lib/statsCard.js';
 import PlayerDetail from './PlayerDetail.vue';
 
@@ -23,7 +23,6 @@ const players = inject('players');
 const expanded = reactive(new Set());
 
 const rows = computed(() => rankRows(props.stats, nameOf));
-const hasLow = computed(() => rows.value.some((row) => row.isLow));
 
 const subtitle = computed(() => {
   const dates = props.tournaments.map((x) => x.date).sort();
@@ -48,7 +47,7 @@ function toggle(id) {
   <section class="card section">
     <div class="sec-title">
       <h2><em>01</em>{{ t('stats.ranking.title') }}</h2>
-      <p>{{ t('stats.ranking.hint', { n: MIN_MATCHES }) }}</p>
+      <p>{{ t('stats.ranking.hint') }}</p>
       <CopyImageButton v-if="rows.length" :render="renderImage" :label="t('stats.copy.ranking')"
         :filename="t('stats.copy.rankingFile', { date: today() })" />
     </div>
@@ -57,17 +56,18 @@ function toggle(id) {
         <tr>
           <th scope="col">#</th>
           <th scope="col" class="who">{{ t('stats.ranking.player') }}</th>
+          <th scope="col" :title="t('stats.ranking.pointsHint')">{{ t('stats.ranking.points') }}</th>
           <th scope="col" :title="t('stats.ranking.winsHint')">{{ t('stats.ranking.wins') }}</th>
           <th scope="col">{{ t('stats.ranking.rate') }}</th>
         </tr>
       </thead>
       <tbody>
         <tr v-if="!rows.length">
-          <td colspan="4" class="empty">{{ t(loading ? 'stats.ranking.loading' : 'stats.ranking.empty') }}</td>
+          <td colspan="5" class="empty">{{ t(loading ? 'stats.ranking.loading' : 'stats.ranking.empty') }}</td>
         </tr>
-        <template v-for="{ s, isLow, rank } in rows" :key="s.id">
-          <tr class="row" :class="{ 'is-low': isLow, 'is-top': rank === 1 }">
-            <td class="rank"><b>{{ isLow ? '–' : rank }}</b></td>
+        <template v-for="{ s, rank } in rows" :key="s.id">
+          <tr class="row" :class="{ 'is-top': rank === 1 }">
+            <td class="rank"><b>{{ rank }}</b></td>
             <td class="who">
               <button type="button" :aria-expanded="expanded.has(s.id)" :aria-controls="`pd-${s.id}`"
                 @click="toggle(s.id)">
@@ -75,18 +75,19 @@ function toggle(id) {
                 <ChevronIcon />
               </button>
             </td>
-            <td>{{ s.won }}/{{ s.played }}</td>
-            <td>{{ pct(rate(s)) }}</td>
+            <td class="pts">{{ s.points }}</td>
+            <td class="sub">{{ s.won }}/{{ s.played }}</td>
+            <td class="sub">{{ pct(rate(s)) }}</td>
           </tr>
           <tr v-show="expanded.has(s.id)" :id="`pd-${s.id}`" class="detail">
-            <td colspan="4">
+            <td colspan="5">
               <PlayerDetail v-if="expanded.has(s.id)" :stat="s" />
             </td>
           </tr>
         </template>
       </tbody>
     </table>
-    <p v-if="hasLow" class="lb-note">{{ t('stats.ranking.lowNote', { n: MIN_MATCHES }) }}</p>
+    <p v-if="rows.length" class="lb-note">{{ t('stats.ranking.note', scoringParams()) }}</p>
   </section>
 </template>
 
@@ -196,7 +197,13 @@ function toggle(id) {
   transform: rotate(180deg);
 }
 
-.row.is-low td {
+/* Điểm là cột xếp hạng; thắng/trận và tỉ lệ là cột phụ, chữ nhỏ và nhạt hơn */
+.lb td.pts {
+  font-size: 22px;
+}
+
+.lb td.sub {
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -232,6 +239,14 @@ function toggle(id) {
 
   .lb td {
     font-size: 17px;
+  }
+
+  .lb td.pts {
+    font-size: 19px;
+  }
+
+  .lb td.sub {
+    font-size: 14px;
   }
 
   .who button {
