@@ -110,7 +110,7 @@ export default {
     docTitle: 'Thành Tích Cầu Lông',
     title: 'Thành tích',
     accent: 'cá nhân',
-    filters: { label: 'Bộ lọc', type: 'Loại giải', year: 'Năm', all: 'Tất cả' },
+    filters: { label: 'Bộ lọc', year: 'Năm', all: 'Tất cả' },
     type: { monthly: 'Giải tháng', quarterly: 'Giải quý' },
     tournament: { monthly: 'Giải tháng {m}/{y}', quarterly: 'Giải quý {q}/{y}' },
     ranking: {

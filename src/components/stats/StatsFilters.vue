@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { TYPES } from '@/lib/stats.js';
 
 const filter = defineModel({ type: Object, required: true });
 const props = defineProps({ years: { type: Array, required: true } });
@@ -9,11 +8,6 @@ const props = defineProps({ years: { type: Array, required: true } });
 const { t } = useI18n();
 
 const groups = computed(() => [
-  {
-    key: 'type',
-    label: t('stats.filters.type'),
-    options: [['all', t('stats.filters.all')], ...TYPES.map((type) => [type, t(`stats.type.${type}`)])],
-  },
   {
     key: 'year',
     label: t('stats.filters.year'),

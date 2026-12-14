@@ -110,7 +110,7 @@ export default {
     docTitle: 'Badminton Player Stats',
     title: 'Player',
     accent: 'stats',
-    filters: { label: 'Filters', type: 'Type', year: 'Year', all: 'All' },
+    filters: { label: 'Filters', year: 'Year', all: 'All' },
     type: { monthly: 'Monthly', quarterly: 'Quarterly' },
     tournament: { monthly: 'Monthly {m}/{y}', quarterly: 'Quarterly Q{q}/{y}' },
     ranking: {

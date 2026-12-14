@@ -3,7 +3,7 @@ import { t } from '@/i18n.js';
 
 // Dưới số trận này thì vẫn hiện nhưng chưa xếp hạng, tránh 1 trận thắng 1 là 100%.
 export const MIN_MATCHES = 4;
-export const TYPES = ['monthly', 'quarterly'];
+const TYPES = ['monthly', 'quarterly'];
 // format "teams": 2 đội đấu nhiều trận đôi (mặc định). "groups": các cặp đấu vòng bảng rồi đấu loại trực tiếp.
 const FORMATS = ['teams', 'groups'];
 export const KNOCKOUT_STAGES = ['quarter', 'semi', 'final'];
