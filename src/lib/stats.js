@@ -26,6 +26,8 @@ export function fmtDate(iso) {
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
 }
 
+// Loại giải (Giải tháng / Giải quý), hiện kèm khi giải có tên riêng.
+export const kindOf = (tournament) => t(`stats.type.${tournament.type}`);
 export const teamLabel = (team) => team.name ?? t('stats.history.team', { side: team.id });
 
 export function titleOf(tournament) {

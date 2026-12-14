@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import CopyImageButton from '@/components/CopyImageButton.vue';
 import ChevronIcon from '@/components/icons/ChevronIcon.vue';
 import { LOGO_URL } from '@/config.js';
-import { fmtDate, teamLabel, titleOf, winnerSide } from '@/lib/stats.js';
+import { fmtDate, kindOf, teamLabel, titleOf, winnerSide } from '@/lib/stats.js';
 import { renderTournament } from '@/lib/statsCard.js';
 import MatchRow from './MatchRow.vue';
 import PlayerNames from './PlayerNames.vue';
@@ -58,7 +58,8 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
     <details class="card tourney" :open="open">
       <summary class="board">
         <div class="board-top">
-          <span>{{ titleOf(tournament) }}<template v-if="isTeams && !result.winner"> · <b>{{ t('stats.history.draw') }}</b></template></span>
+          <span>{{ titleOf(tournament) }}<span v-if="tournament.name" class="kind"> · {{ kindOf(tournament) }}</span><template
+              v-if="isTeams && !result.winner"> · <b>{{ t('stats.history.draw') }}</b></template></span>
           <span class="board-date">{{ fmtDate(tournament.date) }}
             <ChevronIcon />
           </span>
@@ -229,6 +230,11 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   outline: 3px solid var(--accent);
   outline-offset: -3px;
   border-radius: var(--radius);
+}
+
+/* Loại giải của giải có tên riêng: xuống dòng thì xuống cả cụm, không tách "Giải / quý" */
+.board-top .kind {
+  white-space: nowrap;
 }
 
 .board-top b {

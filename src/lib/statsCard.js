@@ -5,7 +5,7 @@ import {
   BW, createCard, drawBoard, drawCourt, drawHeader, fontsReady, GAP, HEAD_H, P, rgba, toPng, token, W,
 } from './canvasCard.js';
 import { pct, today } from './format.js';
-import { fmtDate, MIN_MATCHES, rate, teamLabel, titleOf, winnerSide } from './stats.js';
+import { fmtDate, kindOf, MIN_MATCHES, rate, teamLabel, titleOf, winnerSide } from './stats.js';
 
 const IX = P + 48;
 const IR = P + BW - 48;
@@ -180,7 +180,8 @@ function drawTournament(tournament, nameOf, logo) {
   // Bảng tối: nhà vô địch (giải chia bảng) hoặc tỉ số 2 đội.
   let y = P + HEAD_H;
   drawBoard(card, y, BOARD_H);
-  drawBoardTop(card, y, fmtDate(tournament.date));
+  // Giải có tên riêng thì ghi kèm loại giải cạnh ngày.
+  drawBoardTop(card, y, tournament.name ? `${fmtDate(tournament.date)} · ${upper(kindOf(tournament))}` : fmtDate(tournament.date));
 
   if (groups) {
     text(upper(t('stats.history.champion')), CX, y + 158, `800 30px ${display}`, token('accent-2'), { align: 'center', spacing: 8 });
