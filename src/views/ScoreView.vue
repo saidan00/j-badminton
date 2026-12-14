@@ -18,14 +18,13 @@ function loadSaved() {
 // Lưu cả ván trên trình duyệt để lỡ tải lại trang ở sân cũng không mất điểm.
 const saved = loadSaved();
 const log = ref(Array.isArray(saved.log) ? saved.log.filter(isStep) : []);
-const startSwapped = ref(saved.startSwapped === true);
 const names = ref(SIDES.map((_, i) => (typeof saved.names?.[i] === 'string' ? saved.names[i].slice(0, MAX_NAME) : '')));
 
-watch([log, startSwapped, names], () => {
-  storage.set(STORAGE_KEY, JSON.stringify({ log: log.value, startSwapped: startSwapped.value, names: names.value }));
+watch([log, names], () => {
+  storage.set(STORAGE_KEY, JSON.stringify({ log: log.value, names: names.value }));
 }, { deep: true });
 
-const game = computed(() => replay(log.value, startSwapped.value));
+const game = computed(() => replay(log.value));
 // Thứ tự trên màn hình, trái sang phải.
 const order = computed(() => (game.value.swapped ? [1, 0] : [0, 1]));
 
@@ -56,10 +55,10 @@ function undo() {
   log.value.pop();
 }
 
-// Ván mới: về 0–0, giữ tên và vị trí hai đội đang đứng.
+// Ván mới: về 0–0, hai đội về lại vị trí ban đầu (đội A bên trái) và tên mặc định "Đội A", "Đội B".
 function reset() {
-  startSwapped.value = game.value.swapped;
   log.value = [];
+  names.value = SIDES.map(() => '');
 }
 
 const dialog = useTemplateRef('confirm-dialog');
@@ -119,7 +118,7 @@ function onDialogClick(e) {
         </svg>
         {{ t('score.swap') }}
       </button>
-      <button type="button" class="ctrl ctrl--danger" :disabled="!log.length" @click="askReset">
+      <button type="button" class="ctrl ctrl--danger" :disabled="!log.length && !names.some(Boolean)" @click="askReset">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5" />
         </svg>

@@ -203,7 +203,7 @@ export default {
     reset: 'Reset',
     confirm: {
       title: 'Reset ván đấu?',
-      body: 'Tỉ số {a}–{b} sẽ về 0–0 và không undo được nữa.',
+      body: 'Tỉ số {a}–{b}, tên và vị trí hai đội sẽ về như ban đầu, không undo được nữa.',
       cancel: 'Huỷ',
     },
   },
