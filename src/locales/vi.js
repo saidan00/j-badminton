@@ -4,11 +4,15 @@ export default {
   theme: { label: 'Giao diện', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {
     label: 'Trang',
+    menu: 'Menu',
     split: 'Chia tiền cầu lông',
     stats: 'Thành tích cá nhân',
     score: 'Đếm điểm',
   },
-  footer: { note: 'Bạn thanh toán, host thank you 🏸' },
+  footer: {
+    note: 'Bạn thanh toán, host thank you 🏸',
+    credit: 'Làm bởi {owner} · co-op cùng Claude',
+  },
 
   split: {
     docTitle: 'Chia Tiền Cầu Lông',

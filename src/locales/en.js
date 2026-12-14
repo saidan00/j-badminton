@@ -4,11 +4,15 @@ export default {
   theme: { label: 'Theme', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {
     label: 'Pages',
+    menu: 'Menu',
     split: 'Badminton cost split',
     stats: 'Player stats',
     score: 'Scoreboard',
   },
-  footer: { note: 'You pay, the host says thank you 🏸' },
+  footer: {
+    note: 'You pay, the host says thank you 🏸',
+    credit: 'Made by {owner} · co-op with Claude',
+  },
 
   split: {
     docTitle: 'Badminton Cost Split',
