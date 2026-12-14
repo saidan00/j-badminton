@@ -5,7 +5,7 @@ import {
   BW, createCard, drawBoard, drawCourt, drawHeader, fontsReady, GAP, HEAD_H, P, rgba, toPng, token, W,
 } from './canvasCard.js';
 import { pct, today } from './format.js';
-import { fmtDate, MIN_MATCHES, rate, titleOf, winnerSide } from './stats.js';
+import { fmtDate, MIN_MATCHES, rate, teamLabel, titleOf, winnerSide } from './stats.js';
 
 const IX = P + 48;
 const IR = P + BW - 48;
@@ -126,14 +126,17 @@ function drawTournament(tournament, nameOf, logo) {
   const ink = token('ink'), muted = token('muted'), accentColor = token('accent');
   const result = tournament.result;
   const groups = tournament.format === 'groups';
+  const league = tournament.format === 'league';
   const pairName = (ids) => ids.map(nameOf).join(' & ');
+  const teamName = (id) => teamLabel(result.teams.get(id));
 
   // Cặp đánh đôi ghi mỗi người một dòng như bảng BWF; chiều cao từng phần tính trước để biết cỡ canvas.
   const LINE_H = 34, CHAMP_LINE_H = 88;
   const champLines = result.champion?.length ?? 1;
-  const BOARD_H = groups ? 330 + (champLines - 1) * CHAMP_LINE_H : 440;
+  const BOARD_H = league ? 380 : groups ? 330 + (champLines - 1) * CHAMP_LINE_H : 440;
   const TITLE_H = 64, SECTION_GAP = 26;
-  const standH = (row) => 30 + row.pair.length * LINE_H;
+  // Dòng bảng xếp hạng: cặp đánh đôi (mỗi người một dòng) hoặc tên đội (lines) ở giải nhiều đội.
+  const standH = (row) => 30 + (row.lines ?? row.pair).length * LINE_H;
   // Trận có nhãn (Bán kết, Quyết định…) dưới tỉ số thì chừa chỗ để nhãn không đè lên đường kẻ.
   const matchH = ([m, , note]) => Math.max(30 + Math.max(m.a.length, m.b.length) * LINE_H, note ? 90 : 64);
   const sections = groups
@@ -146,7 +149,18 @@ function drawTournament(tournament, nameOf, logo) {
         matches: result.knockout.map((m) => [m, '', t(`stats.stage.${m.stage}`)]),
       }] : []),
     ]
-    : [{ title: '', rows: [], matches: tournament.matches.map((m, i) => [m, i + 1, m.decider ? t('stats.history.decider') : '']) }];
+    : league
+      ? [
+        {
+          title: t('stats.history.roundRobin'), hint: t('stats.history.tiesWon'),
+          rows: result.standings.map((row) => ({ ...row, lines: [teamName(row.team)] })), matches: [],
+        },
+        ...result.ties.map((tie) => ({
+          title: `${t(`stats.stage.${tie.stage}`, { round: tie.round })} · ${teamName(tie.a)} ${tie.wins[tie.a]}–${tie.wins[tie.b]} ${teamName(tie.b)}`,
+          rows: [], matches: tie.matches.map((m, i) => [m, i + 1, '']),
+        })),
+      ]
+      : [{ title: '', rows: [], matches: tournament.matches.map((m, i) => [m, i + 1, m.decider ? t('stats.history.decider') : '']) }];
   const sectionH = (sec) => (sec.title ? TITLE_H : 0) + sec.rows.reduce((sum, row) => sum + standH(row), 0)
     + (sec.rows.length ? 12 : 0)
     + sec.matches.reduce((sum, entry) => sum + matchH(entry), 0);
@@ -183,6 +197,25 @@ function drawTournament(tournament, nameOf, logo) {
       text(t('stats.history.finalLine', { score: `${win}–${lose}`, opponents: pairName(result.runnerUp) }),
         CX, y + 298 + (champLines - 1) * CHAMP_LINE_H, `500 26px ${body}`, rgba(token('white'), .6),
         { align: 'center', max: BW - 80 });
+    }
+  } else if (league) {
+    // Đội vô địch, tên các thành viên, rồi tỉ số chung kết và đội hạng 3.
+    text(upper(t('stats.history.champion')), CX, y + 158, `800 30px ${display}`, token('accent-2'), { align: 'center', spacing: 8 });
+    ctx.save();
+    ctx.shadowColor = rgba(token('accent-2'), .45);
+    ctx.shadowBlur = 40;
+    text(upper(result.champion ? teamName(result.champion) : '—'), CX, y + 246, `800 86px ${display}`, token('white'),
+      { align: 'center', spacing: 3, max: BW - 80 });
+    ctx.restore();
+    if (result.champion) {
+      text(result.teams.get(result.champion).players.map(nameOf).join(' · '), CX, y + 292, `600 26px ${body}`,
+        rgba(token('white'), .78), { align: 'center', max: BW - 80 });
+    }
+    const f = result.final;
+    if (f?.winner) {
+      const line = t('stats.history.finalLine', { score: `${f.wins[f.winner]}–${f.wins[result.runnerUp]}`, opponents: teamName(result.runnerUp) })
+        + (result.thirdPlace ? ` · ${t('stats.history.thirdPlace', { team: teamName(result.thirdPlace) })}` : '');
+      text(line, CX, y + 340, `500 26px ${body}`, rgba(token('white'), .6), { align: 'center', max: BW - 80 });
     }
   } else {
     const colW = BW / 2;
@@ -239,16 +272,17 @@ function drawTournament(tournament, nameOf, logo) {
   // Phần giấy: bảng xếp hạng từng bảng và danh sách trận.
   y += BOARD_H + GAP;
   panel(P, y, BW, PAPER_H, token('paper'));
-  const winColor = groups ? { a: ink, b: ink } : { a: token('team-a-ink'), b: token('team-b-ink') };
+  const winColor = groups || league ? { a: ink, b: ink } : { a: token('team-a-ink'), b: token('team-b-ink') };
   const paperAccent = token('paper-accent');
   const FORM_X = IX + 250;
 
-  // Tên các người trong một bên, mỗi người một dòng, căn giữa theo chiều dọc quanh mid.
-  const names = (ids, x, mid, font, color, opts) => {
-    ids.forEach((id, k) => {
-      text(nameOf(id), x, mid + (k - (ids.length - 1) / 2) * LINE_H + 9, font, color, opts);
+  // Các dòng chữ (tên từng người, hoặc tên đội), mỗi dòng một tên, căn giữa theo chiều dọc quanh mid.
+  const lines = (list, x, mid, font, color, opts) => {
+    list.forEach((line, k) => {
+      text(line, x, mid + (k - (list.length - 1) / 2) * LINE_H + 9, font, color, opts);
     });
   };
+  const names = (ids, x, mid, font, color, opts) => lines(ids.map(nameOf), x, mid, font, color, opts);
 
   const matchRow = (entry, top) => {
     const [m, no, note] = entry;
@@ -278,7 +312,7 @@ function drawTournament(tournament, nameOf, logo) {
     if (sec.title) {
       text(upper(sec.title), IX, cy + 42, `800 32px ${display}`, ink, { spacing: 3 });
       if (sec.rows.length) {
-        text(t('stats.history.standings'), IR, cy + 40, `600 22px ${body}`, muted, { align: 'right' });
+        text(sec.hint ?? t('stats.history.standings'), IR, cy + 40, `600 22px ${body}`, muted, { align: 'right' });
       }
       cy += TITLE_H;
     }
@@ -289,7 +323,7 @@ function drawTournament(tournament, nameOf, logo) {
       roundRect(IX - 8, cy, IR - IX + 16, h - 8, 14);
       ctx.fill();
       text(String(i + 1), IX + 18, mid + 9, `700 24px ${display}`, muted, { align: 'center' });
-      names(row.pair, IX + 52, mid, `600 27px ${body}`, ink, { max: FORM_X - 24 - IX - 52 });
+      lines(row.lines ?? row.pair.map(nameOf), IX + 52, mid, `600 27px ${body}`, ink, { max: FORM_X - 24 - IX - 52 });
       // Chuỗi T/B từng trận vòng bảng, thẳng hàng giữa các cặp như trên trang.
       row.results.forEach((r, k) => {
         const cx = FORM_X + 18 + k * 46;

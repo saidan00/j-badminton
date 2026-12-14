@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import CopyImageButton from '@/components/CopyImageButton.vue';
 import ChevronIcon from '@/components/icons/ChevronIcon.vue';
 import { LOGO_URL } from '@/config.js';
-import { fmtDate, titleOf, winnerSide } from '@/lib/stats.js';
+import { fmtDate, teamLabel, titleOf, winnerSide } from '@/lib/stats.js';
 import { renderTournament } from '@/lib/statsCard.js';
 import MatchRow from './MatchRow.vue';
 import PlayerNames from './PlayerNames.vue';
@@ -19,8 +19,11 @@ const nameOf = inject('nameOf');
 const SIDES = ['a', 'b'];
 
 const result = computed(() => props.tournament.result);
-// Giải chia bảng: vòng bảng + loại trực tiếp; còn lại là 2 đội đấu nhiều trận.
+// Giải chia bảng: vòng bảng + loại trực tiếp; giải nhiều đội: vòng tròn theo lượt + chung kết, tranh hạng 3;
+// còn lại là 2 đội đấu nhiều trận.
 const isGroups = computed(() => props.tournament.format === 'groups');
+const isLeague = computed(() => props.tournament.format === 'league');
+const isTeams = computed(() => !isGroups.value && !isLeague.value);
 const finalScore = computed(() => {
   const m = result.value.final;
   if (!m) return '';
@@ -37,6 +40,15 @@ const formTip = (r) => t('stats.history.formTip', {
   score: r.score.join('–'),
 });
 
+// Giải nhiều đội: tên đội, tiêu đề từng lượt đấu và tỉ số chung kết theo số trận thắng.
+const teamName = (id) => teamLabel(result.value.teams.get(id));
+const tieTitle = (tie) => t(`stats.stage.${tie.stage}`, { round: tie.round });
+const leagueFinal = computed(() => {
+  const f = result.value.final;
+  return f?.winner ? `${f.wins[f.winner]}–${f.wins[result.value.runnerUp]}` : '';
+});
+const tieTip = (r) => t('stats.history.tieTip', { result: formResult(r), opponent: teamName(r.opp), score: r.score.join('–') });
+
 const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: LOGO_URL });
 </script>
 
@@ -46,7 +58,7 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
     <details class="card tourney" :open="open">
       <summary class="board">
         <div class="board-top">
-          <span>{{ titleOf(tournament) }}<template v-if="!isGroups && !result.winner"> · <b>{{ t('stats.history.draw') }}</b></template></span>
+          <span>{{ titleOf(tournament) }}<template v-if="isTeams && !result.winner"> · <b>{{ t('stats.history.draw') }}</b></template></span>
           <span class="board-date">{{ fmtDate(tournament.date) }}
             <ChevronIcon />
           </span>
@@ -64,6 +76,18 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
               <PlayerNames :ids="result.runnerUp" />
             </template>
           </i18n-t>
+        </div>
+
+        <div v-else-if="isLeague" class="champ">
+          <span class="champ-label">🏆 {{ t('stats.history.champion') }}</span>
+          <span class="champ-names">{{ result.champion ? teamName(result.champion) : '—' }}</span>
+          <small v-if="result.champion" class="champ-roster">
+            <PlayerNames :ids="result.teams.get(result.champion).players" sep=" · " />
+          </small>
+          <small v-if="leagueFinal" class="champ-final">
+            {{ t('stats.history.finalLine', { score: leagueFinal, opponents: teamName(result.runnerUp) }) }}<template
+              v-if="result.thirdPlace"> · {{ t('stats.history.thirdPlace', { team: teamName(result.thirdPlace) }) }}</template>
+          </small>
         </div>
 
         <div v-else class="teams">
@@ -123,6 +147,43 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
           <h3 class="stage-title">{{ t('stats.history.knockout') }}</h3>
           <ol class="matches">
             <MatchRow v-for="(m, i) in result.knockout" :key="i" :match="m" :note="t(`stats.stage.${m.stage}`)" />
+          </ol>
+        </section>
+      </div>
+
+      <div v-else-if="isLeague" class="stages">
+        <section>
+          <h3 class="stage-title">
+            {{ t('stats.history.roundRobin') }}
+            <span>{{ t('stats.history.tiesWon') }}</span>
+          </h3>
+          <ol class="standings">
+            <li v-for="(row, i) in result.standings" :key="row.team" :class="{ 'is-through': row.through }"
+              :title="row.through ? t('stats.history.reachedFinal') : undefined">
+              <span class="st-rank">{{ i + 1 }}</span>
+              <span class="st-pair">{{ teamName(row.team) }}</span>
+              <span class="st-form">
+                <button v-for="(r, k) in row.results" :key="k" type="button" class="form-dot"
+                  :class="{ win: r.won }" :aria-label="tieTip(r)">
+                  {{ t(r.won ? 'stats.detail.wonShort' : 'stats.detail.lostShort') }}
+                  <span class="form-tip" aria-hidden="true">
+                    <span class="tip-result">{{ formResult(r) }}</span>
+                    <span class="tip-names">{{ teamName(r.opp) }}</span>
+                    <span class="tip-score">{{ r.score.join('–') }}</span>
+                  </span>
+                </button>
+              </span>
+              <span class="st-won">{{ row.won }}</span>
+            </li>
+          </ol>
+        </section>
+        <section v-for="(tie, k) in result.ties" :key="k">
+          <h3 class="stage-title">
+            {{ tieTitle(tie) }}
+            <span>{{ teamName(tie.a) }} {{ tie.wins[tie.a] }}–{{ tie.wins[tie.b] }} {{ teamName(tie.b) }}</span>
+          </h3>
+          <ol class="matches">
+            <MatchRow v-for="(m, i) in tie.matches" :key="i" :match="m" :no="i + 1" />
           </ol>
         </section>
       </div>
@@ -245,6 +306,12 @@ const renderImage = () => renderTournament(props.tournament, { nameOf, logoSrc: 
   color: var(--white);
   text-shadow: 0 0 26px color-mix(in srgb, var(--accent-2) 35%, transparent);
   text-wrap: balance;
+}
+
+.champ-roster {
+  margin-top: -4px;
+  font: 600 13px/1.35 var(--body);
+  color: color-mix(in srgb, var(--white) 75%, transparent);
 }
 
 .champ-final {

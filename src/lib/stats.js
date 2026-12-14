@@ -5,8 +5,11 @@ import { t } from '@/i18n.js';
 export const MIN_MATCHES = 4;
 const TYPES = ['monthly', 'quarterly'];
 // format "teams": 2 đội đấu nhiều trận đôi (mặc định). "groups": các cặp đấu vòng bảng rồi đấu loại trực tiếp.
-const FORMATS = ['teams', 'groups'];
+// "league": nhiều đội (khai báo ở teams) đấu vòng tròn theo lượt, rồi chung kết và tranh hạng 3;
+// mỗi lần 2 đội gặp nhau là một lượt đấu gồm nhiều trận đôi.
+const FORMATS = ['teams', 'groups', 'league'];
 export const KNOCKOUT_STAGES = ['quarter', 'semi', 'final'];
+const LEAGUE_STAGES = ['round', 'final', 'third'];
 const SIDES = ['a', 'b'];
 
 export const rate = (s) => s.won / s.played;
@@ -23,12 +26,28 @@ export function fmtDate(iso) {
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
 }
 
+export const teamLabel = (team) => team.name ?? t('stats.history.team', { side: team.id });
+
 export function titleOf(tournament) {
   if (tournament.name) return tournament.name;
   const { y, m } = parseDate(tournament.date);
   return tournament.type === 'quarterly'
     ? t('stats.tournament.quarterly', { q: Math.ceil(m / 3), y })
     : t('stats.tournament.monthly', { m, y });
+}
+
+// Giải nhiều đội: mỗi đội có id và danh sách người chơi, không ai ở 2 đội. Sai thì trả về null.
+function teamIndex(teams, players) {
+  if (!Array.isArray(teams) || teams.length < 2) return null;
+  const index = new Map();
+  for (const team of teams) {
+    if (!team?.id || !Array.isArray(team.players)) return null;
+    for (const id of team.players) {
+      if (!players.has(id) || index.has(id)) return null;
+      index.set(id, team.id);
+    }
+  }
+  return index;
 }
 
 // JSON sửa tay nên dễ gõ sai: bỏ qua phần sai thay vì vỡ trang, và liệt kê lỗi để sửa.
@@ -49,8 +68,9 @@ export function validate(rawPlayers, rawTournaments) {
   const list = [];
   for (const t of Array.isArray(rawTournaments) ? rawTournaments : []) {
     const label = t?.id ?? t?.date ?? '?';
+    const teamOf = t?.format === 'league' ? teamIndex(t.teams, map) : null;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(t?.date ?? '') || !TYPES.includes(t.type) || !Array.isArray(t.matches)
-      || !FORMATS.includes(t.format ?? 'teams')) {
+      || !FORMATS.includes(t.format ?? 'teams') || (t.format === 'league' && !teamOf)) {
       fail('tournament', { label });
       continue;
     }
@@ -80,6 +100,16 @@ export function validate(rawPlayers, rawTournaments) {
       if (groups && !stageOk) {
         fail('stage', where);
         return false;
+      }
+      if (teamOf) {
+        // Mỗi bên là người của cùng một đội, 2 bên khác đội.
+        const teamsOf = sides.map((side) => [...new Set(side.map((id) => teamOf.get(id)))]);
+        const leagueOk = LEAGUE_STAGES.includes(m.stage) && (m.stage !== 'round' || Number.isInteger(m.round))
+          && teamsOf.every((x) => x.length === 1 && x[0] !== undefined) && teamsOf[0][0] !== teamsOf[1][0];
+        if (!leagueOk) {
+          fail('leagueMatch', where);
+          return false;
+        }
       }
       return true;
     });
@@ -147,6 +177,60 @@ export function groupResult(t) {
   };
 }
 
+// Giải nhiều đội: các trận cùng lượt (hoặc chung kết, tranh hạng 3) giữa 2 đội gộp thành một lượt đấu,
+// đội thắng nhiều trận hơn thắng lượt. Bảng vòng tròn xếp theo số lượt thắng, rồi hiệu số trận, rồi hiệu số điểm.
+export function leagueResult(t) {
+  const teams = new Map(t.teams.map((team) => [team.id, team]));
+  const teamOf = new Map(t.teams.flatMap((team) => team.players.map((id) => [id, team.id])));
+  const ties = [];
+  for (const m of t.matches) {
+    const pair = [teamOf.get(m.a[0]), teamOf.get(m.b[0])];
+    let tie = ties.find((x) => x.stage === m.stage && x.round === m.round && pair.includes(x.a) && pair.includes(x.b));
+    if (!tie) {
+      tie = { stage: m.stage, round: m.round, a: pair[0], b: pair[1], matches: [], wins: {}, points: {} };
+      pair.forEach((id) => { tie.wins[id] = 0; tie.points[id] = 0; });
+      ties.push(tie);
+    }
+    tie.matches.push(m);
+    tie.wins[pair[winnerSide(m) === 'a' ? 0 : 1]]++;
+    pair.forEach((id, i) => { tie.points[id] += m.score[i]; });
+  }
+  for (const tie of ties) {
+    const [x, y] = [tie.wins[tie.a], tie.wins[tie.b]];
+    tie.winner = x > y ? tie.a : y > x ? tie.b : null;
+  }
+
+  const final = ties.find((x) => x.stage === 'final') ?? null;
+  const third = ties.find((x) => x.stage === 'third') ?? null;
+  const rows = new Map(t.teams.map((team) => [team.id, {
+    team: team.id, played: 0, won: 0, setDiff: 0, pointDiff: 0, results: [],
+    through: Boolean(final && [final.a, final.b].includes(team.id)),
+  }]));
+  for (const tie of ties.filter((x) => x.stage === 'round')) {
+    for (const [me, opp] of [[tie.a, tie.b], [tie.b, tie.a]]) {
+      const row = rows.get(me);
+      row.played++;
+      if (tie.winner === me) row.won++;
+      row.setDiff += tie.wins[me] - tie.wins[opp];
+      row.pointDiff += tie.points[me] - tie.points[opp];
+      row.results.push({ won: tie.winner === me, opp, score: [tie.wins[me], tie.wins[opp]] });
+    }
+  }
+  const standings = [...rows.values()]
+    .sort((x, y) => y.won - x.won || y.setDiff - x.setDiff || y.pointDiff - x.pointDiff);
+  const loser = (tie) => (tie?.winner ? (tie.winner === tie.a ? tie.b : tie.a) : null);
+  const champion = final?.winner ?? null;
+  return {
+    teams, ties, standings, final, third, champion,
+    runnerUp: loser(final),
+    thirdPlace: third?.winner ?? null,
+    players: new Set(t.matches.flatMap((m) => [...m.a, ...m.b])),
+    champions: new Set(champion ? teams.get(champion).players : []),
+  };
+}
+
+const RESULTS = { groups: groupResult, league: leagueResult };
+
 export function buildStats(list) {
   const stats = new Map();
   const entry = (id) => {
@@ -181,7 +265,7 @@ export function buildStats(list) {
             ps.diff += mine - theirs;
             s.partners.set(partner, ps);
           }
-          s.log.push({ t, i, partner, opp: m[other(side)], mine, theirs, won, decider: m.decider, stage: m.stage, group: m.group });
+          s.log.push({ t, i, partner, opp: m[other(side)], mine, theirs, won, decider: m.decider, stage: m.stage, group: m.group, round: m.round });
         }
       }
     });
@@ -224,6 +308,6 @@ export async function loadStatsData() {
   const data = validate(rawPlayers, rawTournaments);
   return {
     ...data,
-    tournaments: data.tournaments.map((t) => ({ ...t, result: t.format === 'groups' ? groupResult(t) : teamResult(t) })),
+    tournaments: data.tournaments.map((t) => ({ ...t, result: (RESULTS[t.format] ?? teamResult)(t) })),
   };
 }

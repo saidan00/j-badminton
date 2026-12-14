@@ -9,10 +9,11 @@ const props = defineProps({ stat: { type: Object, required: true } });
 const { t } = useI18n();
 const nameOf = inject('nameOf');
 const best = computed(() => bestPartner(props.stat));
-// Giải chia bảng ghi theo vòng (Bảng A, Bán kết…), giải 2 đội ghi theo số trận.
+// Giải chia bảng ghi theo vòng (Bảng A, Bán kết…), giải nhiều đội theo lượt, giải 2 đội ghi theo số trận.
 function where(e) {
   const title = titleOf(e.t);
   if (e.stage === 'group') return `${title} · ${t('stats.stage.group', { group: e.group })}`;
+  if (e.stage === 'round') return `${title} · ${t('stats.stage.round', { round: e.round })}`;
   if (e.stage) return `${title} · ${t(`stats.stage.${e.stage}`)}`;
   return t('stats.detail.match', { title, n: e.i + 1 }) + (e.decider ? t('stats.detail.decider') : '');
 }
