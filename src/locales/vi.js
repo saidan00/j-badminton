@@ -4,6 +4,7 @@ export default {
   theme: { label: 'Giao diện', options: { club: 'The Bad Squad', court: 'Lime Smash' } },
   nav: {
     label: 'Trang',
+    menu: 'Menu',
     split: 'Chia tiền cầu lông',
     stats: 'Thành tích cá nhân',
   },

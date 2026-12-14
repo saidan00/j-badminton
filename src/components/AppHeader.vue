@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router';
 import { LOGO_URL } from '@/config.js';
 import ShuttleIcon from './icons/ShuttleIcon.vue';
 import LanguageSwitch from './LanguageSwitch.vue';
+import NavMenu from './NavMenu.vue';
 import ThemeSelect from './ThemeSelect.vue';
 
 const { t } = useI18n();
@@ -16,6 +17,7 @@ const chips = computed(() => route.meta.chips?.() ?? []);
 
 <template>
   <div class="topbar">
+    <NavMenu class="nav" />
     <ThemeSelect />
     <LanguageSwitch />
   </div>
@@ -42,6 +44,11 @@ const chips = computed(() => route.meta.chips?.() ?? []);
   justify-content: flex-end;
   gap: 8px;
   margin: -14px 0 10px;
+}
+
+/* Menu trang nằm bên trái, theme và ngôn ngữ vẫn ở bên phải */
+.nav {
+  margin-right: auto;
 }
 
 .hero {
