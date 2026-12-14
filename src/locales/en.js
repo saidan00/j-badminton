@@ -129,6 +129,11 @@ export default {
     female: 'Female',
     detail: {
       events: 'Tournaments',
+      points: 'Points',
+      place: { p1: 'Winner', p2: 'Runner-up', p3: '3rd', p4: '4th', play: 'Played' },
+      winPoints: '{n} match won | {n} matches won',
+      notCounted: 'not counted',
+      notCountedHint: 'Outside the best {best} of the year',
       titles: 'Titles',
       bestPartner: 'Best partner',
       doubles: 'with {partner} vs {opponents}',

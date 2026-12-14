@@ -129,6 +129,11 @@ export default {
     female: 'Nữ',
     detail: {
       events: 'Giải tham gia',
+      points: 'Điểm',
+      place: { p1: 'Vô địch', p2: 'Á quân', p3: 'Hạng 3', p4: 'Hạng 4', play: 'Tham gia' },
+      winPoints: '{n} trận thắng',
+      notCounted: 'không tính',
+      notCountedHint: 'Ngoài {best} giải điểm cao nhất năm',
       titles: 'Vô địch',
       bestPartner: 'Đánh cặp ăn ý nhất',
       doubles: 'cùng {partner} gặp {opponents}',
