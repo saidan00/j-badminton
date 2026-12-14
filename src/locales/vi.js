@@ -8,7 +8,10 @@ export default {
     split: 'Chia tiền cầu lông',
     stats: 'Thành tích cá nhân',
   },
-  footer: { note: 'Bạn thanh toán, host thank you 🏸' },
+  footer: {
+    note: 'Bạn thanh toán, host thank you 🏸',
+    credit: 'Làm bởi {owner} · co-op cùng Claude',
+  },
 
   split: {
     docTitle: 'Chia Tiền Cầu Lông',

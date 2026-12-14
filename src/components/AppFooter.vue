@@ -1,58 +1,49 @@
 <script setup>
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 
 const { t } = useI18n();
 const route = useRoute();
-const router = useRouter();
-
-// Link sang các trang còn lại, mũi tên chỉ theo thứ tự trang.
-const links = computed(() => {
-  const pages = router.getRoutes()
-    .filter((r) => r.meta.i18nKey)
-    .sort((x, y) => x.path.length - y.path.length);
-  const current = pages.findIndex((r) => r.name === route.name);
-  return pages
-    .map((r, i) => ({ r, i }))
-    .filter(({ i }) => i !== current)
-    .map(({ r, i }) => {
-      const label = t(`nav.${r.meta.i18nKey}`);
-      return { to: { name: r.name }, label: i < current ? `← ${label}` : `${label} →` };
-    });
-});
 </script>
 
 <template>
   <footer class="foot">
     <p v-if="route.meta.note">{{ t('footer.note') }}</p>
-    <nav :aria-label="t('nav.label')">
-      <RouterLink v-for="link in links" :key="link.to.name" :to="link.to">{{ link.label }}</RouterLink>
-    </nav>
+    <i18n-t keypath="footer.credit" tag="p" class="credit" scope="global">
+      <template #owner>
+        <a href="https://github.com/saidan00" target="_blank" rel="noopener noreferrer">saidan00</a>
+      </template>
+    </i18n-t>
   </footer>
 </template>
 
 <style scoped>
 .foot {
+  display: grid;
+  gap: 6px;
   margin-top: 28px;
   text-align: center;
   font: 500 12px/1.5 var(--body);
   color: color-mix(in srgb, var(--white) 55%, transparent);
 }
 
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-}
-
 a {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--white) 80%, transparent);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--white) 30%, transparent);
+  text-underline-offset: 3px;
+  transition: color .15s, text-decoration-color .15s;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 </style>
