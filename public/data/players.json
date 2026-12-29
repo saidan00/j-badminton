@@ -1,20 +1,20 @@
 [
   { "id": "binh", "name": "Bình", "gender": "M" },
   { "id": "kim", "name": "Thiên Kim", "gender": "F", "aliases": ["Kim"] },
-  { "id": "thinh", "name": "Thịnh", "gender": "M" },
-  { "id": "huy", "name": "Huy", "gender": "M" },
-  { "id": "hanh", "name": "Hoàng Anh", "gender": "M", "aliases": ["H. Anh"] },
-  { "id": "hung", "name": "Chín", "gender": "M", "aliases": ["Hùng"] },
+  { "id": "thinh", "name": "Thịnh Nguyễn", "gender": "M", "aliases": ["Thịnh"] },
+  { "id": "huy", "name": "Jay", "gender": "M", "aliases": ["Huy"] },
+  { "id": "hanh", "name": "ANH SMASH", "gender": "M", "aliases": ["Hoàng Anh", "H. Anh"] },
+  { "id": "hung", "name": "chinchin", "gender": "M", "aliases": ["Chín", "Hùng"] },
   { "id": "loc", "name": "Bảo Lộc", "gender": "F", "aliases": ["Lộc"] },
   { "id": "khuong", "name": "Khương", "gender": "M" },
   { "id": "kiet", "name": "Kiệt", "gender": "M" },
   { "id": "minh", "name": "Minh", "gender": "M" },
   { "id": "anhhung", "name": "Hùng", "gender": "M", "aliases": ["anh Hùng"] },
-  { "id": "thuan", "name": "Thuận", "gender": "M" },
+  { "id": "thuan", "name": "UZZU", "gender": "M", "aliases": ["Thuận"] },
   { "id": "cuong", "name": "Cường", "gender": "M" },
   { "id": "tung", "name": "Tùng", "gender": "M" },
   { "id": "tinh", "name": "Tính", "gender": "M" },
   { "id": "tuan", "name": "Tuấn", "gender": "M", "aliases": ["anh Tuấn"] },
-  { "id": "phat", "name": "Phát", "gender": "M" },
-  { "id": "andrew", "name": "An Drew", "gender": "M", "aliases": ["Hoàng"] }
+  { "id": "phat", "name": "Tấn Phát", "gender": "M", "aliases": ["Phát"] },
+  { "id": "andrew", "name": "Andrew", "gender": "M", "aliases": ["An Drew", "Hoàng"] }
 ]
