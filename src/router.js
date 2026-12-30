@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import SplitView from './views/SplitView.vue';
+import { useScoreRules } from './composables/useScoreRules.js';
 import { useSplitMode } from './composables/useSplitMode.js';
 import { scoreRules } from './lib/score.js';
 import { splitRules } from './lib/split.js';
@@ -25,7 +26,7 @@ const router = createRouter({
       path: '/score',
       name: 'score',
       component: () => import('./views/ScoreView.vue'),
-      meta: { i18nKey: 'score', chips: scoreRules },
+      meta: { i18nKey: 'score', chips: () => scoreRules(useScoreRules().value) },
     },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

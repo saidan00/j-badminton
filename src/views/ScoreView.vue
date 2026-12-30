@@ -1,9 +1,11 @@
 <script setup>
-import { computed, ref, useTemplateRef, watch } from 'vue';
+import { computed, reactive, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ShuttleIcon from '@/components/icons/ShuttleIcon.vue';
+import NumberStepper from '@/components/split/NumberStepper.vue';
+import { useScoreRules } from '@/composables/useScoreRules.js';
 import { storage } from '@/lib/browser.js';
-import { isStep, isWon, replay, SWAP } from '@/lib/score.js';
+import { isStep, isWon, LEAD, MAX_POINTS, MIN_TARGET, normalizeRules, replay, SWAP } from '@/lib/score.js';
 
 const STORAGE_KEY = 'badminton-score:v1';
 const MAX_NAME = 24;
@@ -24,14 +26,15 @@ watch([log, names], () => {
   storage.set(STORAGE_KEY, JSON.stringify({ log: log.value, names: names.value }));
 }, { deep: true });
 
-const game = computed(() => replay(log.value));
+const rules = useScoreRules();
+const game = computed(() => replay(log.value, rules.value));
 // Thứ tự trên màn hình, trái sang phải.
 const order = computed(() => (game.value.swapped ? [1, 0] : [0, 1]));
 
 const defaultName = (i) => t('score.defaultName', { side: SIDES[i] });
 const nameOf = (i) => names.value[i].trim() || defaultName(i);
 const scoreLine = (i) => `${game.value.scores[i]}–${game.value.scores[1 - i]}`;
-const onGamePoint = (i) => game.value.winner === null && isWon(game.value.scores[i] + 1, game.value.scores[1 - i]);
+const onGamePoint = (i) => game.value.winner === null && isWon(game.value.scores[i] + 1, game.value.scores[1 - i], rules.value);
 
 const status = computed(() => {
   const { winner, server } = game.value;
@@ -72,9 +75,40 @@ function onDialogClose() {
   if (dialog.value.returnValue === 'reset') reset();
 }
 
-// Chạm ra ngoài khung xác nhận thì đóng, như bấm Huỷ.
+// Chạm ra ngoài hộp thoại thì đóng, như bấm Huỷ.
 function onDialogClick(e) {
-  if (e.target === dialog.value) dialog.value.close();
+  if (e.target === e.currentTarget) e.currentTarget.close();
+}
+
+// Cài đặt điểm sửa trên bản nháp, bấm Lưu mới áp dụng. Đổi giữa ván thì ván đang đánh tính lại theo luật mới.
+const settingsDialog = useTemplateRef('settings-dialog');
+const draft = reactive({ ...rules.value });
+const draftRules = computed(() => normalizeRules(draft));
+const draftNote = computed(() => {
+  const { target, cap } = draftRules.value;
+  return t(`score.settings.${cap > target ? 'note' : 'noteNoLead'}`, { n: target - 1, lead: LEAD, cap });
+});
+let chosenCap = draft.cap;
+
+function openSettings() {
+  Object.assign(draft, rules.value);
+  chosenCap = draft.cap;
+  settingsDialog.value.showModal();
+}
+
+// Điểm set vượt điểm chạm thì điểm chạm tăng theo; giảm lại thì điểm chạm về số đã chọn.
+function setTarget(n) {
+  draft.target = n;
+  draft.cap = Math.max(chosenCap, n);
+}
+
+function setCap(n) {
+  draft.cap = n;
+  chosenCap = n;
+}
+
+function saveSettings() {
+  rules.value = draftRules.value;
 }
 </script>
 
@@ -82,6 +116,14 @@ function onDialogClick(e) {
   <section class="card scorecard" :aria-label="t('score.label')">
     <div class="board">
       <p class="status" aria-live="polite">{{ status }}</p>
+      <button type="button" class="settings-btn" :aria-label="t('score.settings.title')"
+        :title="t('score.settings.title')" @click="openSettings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+          <circle cx="16" cy="7" r="3" />
+          <circle cx="8" cy="17" r="3" />
+        </svg>
+      </button>
       <TransitionGroup tag="div" name="side" class="court">
         <div v-for="i in order" :key="i" class="team" :class="[`team--${SIDES[i]}`, {
           'is-winner': game.winner === i,
@@ -127,14 +169,42 @@ function onDialogClick(e) {
     </div>
   </section>
 
-  <dialog ref="confirm-dialog" class="card confirm" aria-labelledby="reset-title" @close="onDialogClose"
+  <dialog ref="confirm-dialog" class="card dialog" aria-labelledby="reset-title" @close="onDialogClose"
     @click="onDialogClick">
     <form method="dialog">
       <h2 id="reset-title">{{ t('score.confirm.title') }}</h2>
       <p>{{ t('score.confirm.body', { a: game.scores[0], b: game.scores[1] }) }}</p>
-      <div class="confirm-actions">
-        <button value="cancel" class="ctrl" autofocus>{{ t('score.confirm.cancel') }}</button>
+      <div class="dialog-actions">
+        <button value="cancel" class="ctrl" autofocus>{{ t('score.cancel') }}</button>
         <button value="reset" class="ctrl ctrl--danger-solid">{{ t('score.reset') }}</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog ref="settings-dialog" class="card dialog" aria-labelledby="settings-title" @click="onDialogClick">
+    <!-- novalidate: số ngoài khoảng được normalizeRules chỉnh lại, không cần trình duyệt chặn -->
+    <form method="dialog" novalidate @submit="saveSettings">
+      <h2 id="settings-title">{{ t('score.settings.title') }}</h2>
+      <div class="settings-fields">
+        <div class="field">
+          <label for="rule-target">{{ t('score.settings.target') }}</label>
+          <NumberStepper id="rule-target" :model-value="draft.target" :min="MIN_TARGET" :max="MAX_POINTS"
+            :dec-label="t('score.settings.dec', { label: t('score.settings.target') })"
+            :inc-label="t('score.settings.inc', { label: t('score.settings.target') })"
+            @update:model-value="setTarget" />
+        </div>
+        <div class="field">
+          <label for="rule-cap">{{ t('score.settings.cap') }}</label>
+          <NumberStepper id="rule-cap" :model-value="draft.cap" :min="draftRules.target" :max="MAX_POINTS"
+            :dec-label="t('score.settings.dec', { label: t('score.settings.cap') })"
+            :inc-label="t('score.settings.inc', { label: t('score.settings.cap') })" @update:model-value="setCap" />
+        </div>
+      </div>
+      <p>{{ draftNote }}</p>
+      <div class="dialog-actions">
+        <!-- type="button" để phím Enter trong ô số bấm Lưu chứ không phải Huỷ -->
+        <button type="button" class="ctrl" @click="settingsDialog.close()">{{ t('score.cancel') }}</button>
+        <button class="ctrl ctrl--main" autofocus>{{ t('score.settings.save') }}</button>
       </div>
     </form>
   </dialog>
@@ -147,7 +217,7 @@ function onDialogClick(e) {
 
 .status {
   min-height: 2.6em;
-  padding: 0 4px 12px;
+  padding: 0 34px 12px;
   display: grid;
   place-items: center;
   text-align: center;
@@ -156,6 +226,45 @@ function onDialogClick(e) {
   letter-spacing: .14em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--white) 70%, transparent);
+}
+
+/* Nằm ở góc bảng điểm, không chiếm thêm chiều cao */
+.settings-btn {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: color-mix(in srgb, var(--white) 70%, transparent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.settings-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  .settings-btn:hover {
+    color: var(--white);
+  }
+}
+
+.settings-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
 
 /* Hai nửa sân, lưới đứt nét ở giữa giống .net của bảng tỉ số */
@@ -398,39 +507,44 @@ function onDialogClick(e) {
   color: var(--danger);
 }
 
-/* ---------- Hộp xác nhận reset ---------- */
-.confirm {
+/* ---------- Hộp thoại: xác nhận reset, cài đặt điểm ---------- */
+.dialog {
   width: min(360px, calc(100% - 32px));
   margin: auto;
-  padding: 22px 20px 20px;
+  padding: 0;
   border: 0;
   color: var(--ink);
 }
 
-.confirm::backdrop {
+/* Lề nằm ở form: chạm vào lề không bị tính là chạm ra ngoài */
+.dialog form {
+  padding: 22px 20px 20px;
+}
+
+.dialog::backdrop {
   background: color-mix(in srgb, var(--shadow) 60%, transparent);
 }
 
-.confirm h2 {
+.dialog h2 {
   font: 800 26px/1 var(--display);
   text-transform: uppercase;
   letter-spacing: .03em;
 }
 
-.confirm p {
+.dialog p {
   margin-top: 10px;
   font: 500 15px/1.45 var(--body);
   color: var(--muted);
 }
 
-.confirm-actions {
+.dialog-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 20px;
 }
 
-.confirm-actions .ctrl {
+.dialog-actions .ctrl {
   height: 52px;
   font-size: 19px;
 }
@@ -446,9 +560,27 @@ function onDialogClick(e) {
   filter: brightness(1.1);
 }
 
+.settings-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font: 600 13px/1.2 var(--body);
+}
+
 @media (min-width: 600px) {
   .board {
     padding: 16px 20px 22px;
+  }
+
+  .settings-btn {
+    top: 4px;
+    right: 12px;
   }
 
   .court {
@@ -468,6 +600,11 @@ function onDialogClick(e) {
   .status {
     min-height: 0;
     padding-bottom: 8px;
+  }
+
+  .settings-btn {
+    top: 0;
+    height: 38px;
   }
 
   .court {

@@ -220,10 +220,20 @@ export default {
     undo: 'Undo',
     swap: 'Switch',
     reset: 'Reset',
+    cancel: 'Cancel',
     confirm: {
       title: 'Reset the game?',
       body: 'The {a}–{b} score, team names and sides go back to the start. This cannot be undone.',
-      cancel: 'Cancel',
+    },
+    settings: {
+      title: 'Scoring',
+      target: 'Game points',
+      cap: 'Point cap',
+      dec: '{label}: minus 1',
+      inc: '{label}: plus 1',
+      note: 'From {n}–{n}, a side must win by {lead}. First to {cap} wins outright.',
+      noteNoLead: 'First to {cap} wins, no {lead}-point lead needed.',
+      save: 'Save',
     },
   },
 };
